@@ -1,0 +1,33 @@
+# Decisions
+
+Key product and technical decisions, and why.
+
+## Product
+
+**Thin MVP over the full feature list.** The original v1 had connectors, a taxonomy editor, account joins and a Slack digest, which is months of solo work. I cut it to the core loop: reviews → units → themes → dashboard → cited Q&A. That loop is where the product value and the interesting problems are. Everything else is in the README roadmap.
+
+**Public Play Store reviews of CRED.** Real, messy, public data, with no customer data to anonymize. Fintech reviews are varied (payments, rewards, support, KYC), which makes for a meaningful taxonomy.
+
+**Split reviews into single-issue units before anything else.** One review often mixes a failed payment with slow support. If you classify the whole review, one issue gets lost or themes get muddied. Splitting first makes counts and themes more accurate.
+
+**"No citation, no answer" is enforced in code, not just the prompt.** Ask drops citation numbers that don't point to a real retrieved excerpt. If nothing valid is left, it shows "not enough evidence" instead of an answer. Trust is the product for a PM tool, and a hallucinated insight is worse than none.
+
+**Ask searches all feedback, ignoring dashboard filters.** This avoids answers that are silently narrowed by a filter the user forgot was on.
+
+## Technical
+
+**Split and tag in one LLM call.** It halves the API calls and the latency. The model sees the full review when it tags each unit, which helps it judge context.
+
+**Haiku for bulk tagging, Opus for theme naming and Ask.** Tagging runs thousands of times and is simple extraction, so it uses the cheap model at low effort. Theme naming is one call that shapes the whole dashboard, and Ask is user-facing, so both get the stronger model.
+
+**Structured outputs with a hand-written JSON schema, validated again with Pydantic.** The schema constrains the model (product areas are an enum), and Pydantic catches anything unexpected before it reaches the data.
+
+**Local embeddings via fastembed instead of an embeddings API.** It's free, needs no second API key, and has no PyTorch dependency, so it deploys easily on Streamlit Community Cloud.
+
+**K-means over HDBSCAN.** It's predictable: you pick the number of themes, and a fixed seed makes reruns reproducible. It's also easy to explain. The trade-off is that every unit is forced into a theme. HDBSCAN's "noise" bucket would be the natural base for v2's new-theme detection.
+
+**Offline pipeline, committed outputs.** Processing runs once on a laptop, and the dashboard reads JSON and NumPy files. The deployed app needs no database, and only Ask calls the API live. That's fine for a demo. A product would need scheduled ingestion and a real store.
+
+**Cache enrichment per review.** API calls cost money and can fail. The cache makes the run resumable and stops failures from forcing a full re-run.
+
+**Drop reviewer names and photos at ingest.** Sift doesn't need them, and not storing personal data is the safest default.

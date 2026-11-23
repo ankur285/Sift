@@ -1,0 +1,141 @@
+"""Step 2: split each review into single-issue feedback units and tag them.
+
+One LLM call per review does both splitting and tagging (cheaper and simpler than two calls).
+Results are cached per review, so a crashed or interrupted run resumes without re-paying.
+"""
+
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Literal
+
+import anthropic
+from pydantic import BaseModel, ValidationError
+
+from sift.io import append_jsonl, read_jsonl
+from sift.llm import LLMError, call_json
+
+UNIT_TYPES = ["complaint", "request", "praise", "question"]
+SENTIMENTS = ["negative", "neutral", "positive"]
+
+SYSTEM_PROMPT = """You analyze app store reviews for a product team.
+
+Split the review into feedback units. A unit is ONE distinct issue, request, compliment or question.
+A review that mentions a failed payment and slow support is two units. A review with one point is one unit.
+Ignore filler with no product signal ("I've used this app for years").
+
+For each unit:
+- type: complaint, request, praise or question
+- sentiment: negative, neutral or positive
+- product_area: the best match from the allowed list; use "other" if none fits
+- summary: a neutral, specific one-line summary under 15 words, e.g. "Bill payment debited but not reflected on card"
+- quote: the exact words from the review that support this unit, copied verbatim
+
+If the review has no product signal at all, return an empty units list."""
+
+
+class FeedbackUnit(BaseModel):
+    type: Literal["complaint", "request", "praise", "question"]
+    sentiment: Literal["negative", "neutral", "positive"]
+    product_area: str
+    summary: str
+    quote: str
+
+
+class EnrichedReview(BaseModel):
+    units: list[FeedbackUnit]
+
+
+def build_schema(product_areas: list[str]) -> dict:
+    """JSON schema sent to Claude. Hand-written so it stays within what structured outputs supports."""
+    unit = {
+        "type": "object",
+        "properties": {
+            "type": {"type": "string", "enum": UNIT_TYPES},
+            "sentiment": {"type": "string", "enum": SENTIMENTS},
+            "product_area": {"type": "string", "enum": product_areas},
+            "summary": {"type": "string"},
+            "quote": {"type": "string"},
+        },
+        "required": ["type", "sentiment", "product_area", "summary", "quote"],
+        "additionalProperties": False,
+    }
+    return {
+        "type": "object",
+        "properties": {"units": {"type": "array", "items": unit}},
+        "required": ["units"],
+        "additionalProperties": False,
+    }
+
+
+def to_units(review: dict, payload: dict) -> list[dict]:
+    """Validate the model's JSON and attach review metadata. Raises ValidationError on bad shape."""
+    parsed = EnrichedReview.model_validate(payload)
+    return [
+        {
+            "unit_id": f"{review['review_id']}#{i}",
+            "review_id": review["review_id"],
+            "date": review["date"],
+            "rating": review["rating"],
+            "source": review["source"],
+            **unit.model_dump(),
+        }
+        for i, unit in enumerate(parsed.units)
+    ]
+
+
+def enrich_review(client: anthropic.Anthropic, review: dict, model: str, schema: dict) -> list[dict]:
+    payload = call_json(
+        client,
+        model=model,
+        system=SYSTEM_PROMPT,
+        user=f"<review rating=\"{review['rating']}/5\">\n{review['text']}\n</review>",
+        schema=schema,
+        effort="low",  # simple extraction; low effort keeps it fast and cheap
+        max_tokens=4000,
+    )
+    return to_units(review, payload)
+
+
+def enrich_all(
+    client: anthropic.Anthropic,
+    reviews: list[dict],
+    *,
+    model: str,
+    product_areas: list[str],
+    cache_path: Path,
+    workers: int,
+) -> list[dict]:
+    """Enrich every review not already in the cache. Returns all units, in review order."""
+    cache = {row["review_id"]: row["units"] for row in read_jsonl(cache_path)}
+    todo = [r for r in reviews if r["review_id"] not in cache]
+    print(f"  {len(cache)} reviews cached, {len(todo)} to enrich")
+
+    schema = build_schema(product_areas)
+    lock = threading.Lock()
+    failures = 0
+
+    def work(review: dict) -> tuple[dict, list[dict]]:
+        return review, enrich_review(client, review, model, schema)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(work, r) for r in todo]
+        for done, future in enumerate(as_completed(futures), start=1):
+            try:
+                review, units = future.result()
+            except anthropic.AuthenticationError:
+                pool.shutdown(cancel_futures=True)
+                raise SystemExit("Anthropic API key missing or invalid. Set ANTHROPIC_API_KEY in .env.")
+            except (LLMError, ValidationError, anthropic.APIError) as e:
+                failures += 1
+                print(f"  skipped a review: {e}")
+                continue
+            with lock:
+                cache[review["review_id"]] = units
+                append_jsonl(cache_path, {"review_id": review["review_id"], "units": units})
+            if done % 100 == 0:
+                print(f"  enriched {done}/{len(todo)}")
+
+    if failures:
+        print(f"  {failures} reviews failed; re-run the step to retry them (cached ones are skipped)")
+    return [u for r in reviews for u in cache.get(r["review_id"], [])]

@@ -1,0 +1,130 @@
+"""Tests for the pure logic. No network or API calls."""
+
+from datetime import datetime
+
+import numpy as np
+import pytest
+from pydantic import ValidationError
+
+from sift.ask import NO_ANSWER, resolve_citations, retrieve
+from sift.enrich import build_schema, to_units
+from sift.fetch import normalize_review
+from sift.llm import LLMError
+from sift.themes import build_cluster_prompt, cluster_units, validate_themes
+
+RAW = {
+    "reviewId": "r1",
+    "content": "  Payment failed but money was debited  ",
+    "score": 1,
+    "at": datetime(2026, 11, 20, 10, 0),
+    "appVersion": "5.1",
+    "userName": "Some Person",
+    "userImage": "https://example.com/photo.png",
+}
+REVIEW = {"review_id": "r1", "source": "play_store", "text": "x", "rating": 1, "date": "2026-11-20"}
+
+
+def unit(summary="Payment failed", **overrides):
+    base = {"type": "complaint", "sentiment": "negative", "product_area": "payments", "summary": summary, "quote": "q"}
+    return {**base, **overrides}
+
+
+# --- fetch ---
+
+def test_normalize_drops_personal_data_and_trims():
+    review = normalize_review(RAW, min_words=4)
+    assert review == {
+        "review_id": "r1",
+        "source": "play_store",
+        "text": "Payment failed but money was debited",
+        "rating": 1,
+        "date": "2026-11-20",
+        "app_version": "5.1",
+    }
+
+
+@pytest.mark.parametrize("content", ["good app", "", None, "   "])
+def test_normalize_skips_short_or_empty_reviews(content):
+    assert normalize_review({**RAW, "content": content}, min_words=4) is None
+
+
+# --- enrich ---
+
+def test_to_units_assigns_ids_and_metadata():
+    units = to_units(REVIEW, {"units": [unit(), unit("Slow support", product_area="customer_support")]})
+    assert [u["unit_id"] for u in units] == ["r1#0", "r1#1"]
+    assert units[1]["product_area"] == "customer_support"
+    assert units[0]["date"] == "2026-11-20" and units[0]["rating"] == 1
+
+
+def test_to_units_accepts_review_with_no_signal():
+    assert to_units(REVIEW, {"units": []}) == []
+
+
+def test_to_units_rejects_bad_type():
+    with pytest.raises(ValidationError):
+        to_units(REVIEW, {"units": [unit(type="rant")]})
+
+
+def test_schema_constrains_product_area():
+    schema = build_schema(["payments", "other"])
+    assert schema["properties"]["units"]["items"]["properties"]["product_area"]["enum"] == ["payments", "other"]
+
+
+# --- themes ---
+
+def test_cluster_units_caps_k_at_number_of_units():
+    labels = cluster_units(np.random.default_rng(0).random((5, 8)), num_clusters=20)
+    assert len(labels) == 5 and len(set(labels)) <= 5
+
+
+def test_cluster_prompt_includes_every_cluster():
+    units = [unit("a"), unit("b"), unit("c")]
+    prompt = build_cluster_prompt(units, np.array([0, 1, 1]), samples_per_cluster=5)
+    assert 'id="0" size="1"' in prompt and 'id="1" size="2"' in prompt
+
+
+def test_validate_themes_raises_when_cluster_missing():
+    payload = {"themes": [{"cluster_id": 0, "name": "A", "description": "d", "parent": "P"}]}
+    with pytest.raises(LLMError):
+        validate_themes(payload, {0, 1})
+
+
+def test_validate_themes_ignores_invented_clusters():
+    payload = {"themes": [
+        {"cluster_id": 0, "name": "A", "description": "d", "parent": "P"},
+        {"cluster_id": 99, "name": "Made up", "description": "d", "parent": "P"},
+    ]}
+    assert set(validate_themes(payload, {0})) == {0}
+
+
+# --- ask ---
+
+EXCERPTS = [{"quote": "q1"}, {"quote": "q2"}, {"quote": "q3"}]
+
+
+def test_resolve_citations_keeps_valid_ones():
+    result = resolve_citations({"answerable": True, "answer": "Debits fail [1][3]."}, EXCERPTS)
+    assert [n for n, _ in result["citations"]] == [1, 3]
+
+
+def test_resolve_citations_drops_out_of_range_numbers():
+    result = resolve_citations({"answerable": True, "answer": "Claim [2] and [9]."}, EXCERPTS)
+    assert [n for n, _ in result["citations"]] == [2]
+
+
+def test_no_citation_means_no_answer():
+    result = resolve_citations({"answerable": True, "answer": "Customers love it."}, EXCERPTS)
+    assert result == {"answer": NO_ANSWER, "citations": []}
+
+
+def test_unanswerable_means_no_answer():
+    result = resolve_citations({"answerable": False, "answer": "Maybe [1]"}, EXCERPTS)
+    assert result["answer"] == NO_ANSWER
+
+
+def test_retrieve_returns_most_similar_first():
+    embeddings = np.array([[1.0, 0.0], [0.0, 1.0], [0.7, 0.7]])
+    units = [{"id": "a"}, {"id": "b"}, {"id": "c"}]
+    top = retrieve(np.array([0.0, 1.0]), embeddings, units, top_k=2)
+    assert [u["id"] for u in top] == ["b", "c"]
