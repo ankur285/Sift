@@ -1,0 +1,122 @@
+[
+  {
+    "theme_id": 0,
+    "name": "Praise for cashback and support",
+    "description": "Customers appreciate generous cashback, vouchers, discounts, and helpful, timely customer support.",
+    "parent": "Positive Feedback"
+  },
+  {
+    "theme_id": 1,
+    "name": "Insurance, FASTag and store order failures",
+    "description": "Users report insurance policies not issued, FASTag recharges misdirected, and store orders stuck, wrong, or undelivered with no recourse.",
+    "parent": "Payments & Transactions"
+  },
+  {
+    "theme_id": 2,
+    "name": "Cashback reduced or not received",
+    "description": "Users complain that cashback on bill payments has shrunk to negligible amounts, been replaced by coupons or points, or was never credited.",
+    "parent": "Rewards & Cashback"
+  },
+  {
+    "theme_id": 3,
+    "name": "App called fraud or worst",
+    "description": "Users express strong general dissatisfaction, calling the app a scam, fraudulent, or the worst and advising others to uninstall.",
+    "parent": "General Dissatisfaction"
+  },
+  {
+    "theme_id": 4,
+    "name": "Payments stuck, pending or not credited",
+    "description": "Users report money debited but not credited, credit card payments pending for days, Autopay that cannot be cancelled, and resulting late fees.",
+    "parent": "Payments & Transactions"
+  },
+  {
+    "theme_id": 5,
+    "name": "Useless coupons replacing rewards",
+    "description": "Users find reward coupons low-value or non-functional, failing at redemption, and want real cashback instead.",
+    "parent": "Rewards & Cashback"
+  },
+  {
+    "theme_id": 6,
+    "name": "UPI payment reliability",
+    "description": "Users praise UPI convenience but report failed QR scans, debited-but-not-credited transfers, registration blocks, and missing mandate support.",
+    "parent": "Payments & Transactions"
+  },
+  {
+    "theme_id": 7,
+    "name": "Unhelpful customer care agents",
+    "description": "Customers say care executives are hard to reach, scripted, rude, and blame technical issues without resolving problems.",
+    "parent": "Customer Support"
+  },
+  {
+    "theme_id": 8,
+    "name": "Easy, fast app experience",
+    "description": "Users praise the app as fast, easy to use, well optimised, and improved over time.",
+    "parent": "Positive Feedback"
+  },
+  {
+    "theme_id": 9,
+    "name": "App slowness, crashes and update issues",
+    "description": "Users report the app is slow, crashes, fails to open after upgrades, consumes memory, and updates too often.",
+    "parent": "App Experience & Privacy"
+  },
+  {
+    "theme_id": 10,
+    "name": "Vouchers and referral rewards missing",
+    "description": "Users report vanished or expired vouchers, unpaid referral rewards, redemption errors, and promised rewards not received.",
+    "parent": "Rewards & Cashback"
+  },
+  {
+    "theme_id": 11,
+    "name": "AI chatbot, no human support",
+    "description": "Users can't reach a human agent or customer care number, the AI chatbot misunderstands queries, and tickets are closed unresolved.",
+    "parent": "Customer Support"
+  },
+  {
+    "theme_id": 12,
+    "name": "Bill payment fees and feature gaps",
+    "description": "Users complain about platform charges, unexpected fees and EMI conversions, and request features like receipt sharing and bond holdings.",
+    "parent": "Payments & Transactions"
+  },
+  {
+    "theme_id": 13,
+    "name": "Forced biometric authentication for UPI",
+    "description": "Users object to mandatory or repeatedly prompted fingerprint authentication for payments and want a PIN option.",
+    "parent": "App Experience & Privacy"
+  },
+  {
+    "theme_id": 14,
+    "name": "Rigged and gimmicky reward games",
+    "description": "Users feel daily rewards and Big Win are rigged marketing gimmicks with slow claims and points lacking useful redemption.",
+    "parent": "Rewards & Cashback"
+  },
+  {
+    "theme_id": 15,
+    "name": "Cred Cash loans and credit issues",
+    "description": "Users report Cred Cash withdrawals not credited, blocked access, loan inquiries hurting CIBIL, and fraud or account update problems.",
+    "parent": "Payments & Transactions"
+  },
+  {
+    "theme_id": 16,
+    "name": "Praise for credit card bill payments",
+    "description": "Users like the app for easy, smooth credit card bill payments and helpful payment reminders.",
+    "parent": "Positive Feedback"
+  },
+  {
+    "theme_id": 17,
+    "name": "Worthless CRED coins",
+    "description": "Users say CRED coins have no practical value, unclear redemption, and unexplained deductions.",
+    "parent": "Rewards & Cashback"
+  },
+  {
+    "theme_id": 18,
+    "name": "Cluttered UI and dark patterns",
+    "description": "Users find the interface confusing, cluttered, casino-like, full of ads and dark patterns, and lacking dark mode.",
+    "parent": "App Experience & Privacy"
+  },
+  {
+    "theme_id": 19,
+    "name": "Privacy, permissions and account deletion",
+    "description": "Users object to excessive permissions and data access, unwanted SMS, and the inability to delete or unpause accounts.",
+    "parent": "App Experience & Privacy"
+  }
+]
