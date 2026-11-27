@@ -1,15 +1,49 @@
-# Secrets
+# Secrets (keep .env.example tracked: it holds names only)
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+*credentials*
+*token*.json
+secrets.toml
+.streamlit/secrets.toml
 
 # Python
 .venv/
+venv/
+env/
 __pycache__/
 *.pyc
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
 
-# Local-only data (raw scrape + LLM cache). Processed data in data/processed/ IS committed.
+# Build outputs
+build/
+dist/
+
+# Node (not used today, guard anyway)
+node_modules/
+
+# Local-only data (raw scrape + LLM cache).
+# data/processed/ IS committed on purpose: the deployed Streamlit app reads it.
 data/raw/
 data/cache/
+*.parquet
+*.sqlite
+*.db
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
 
 # Claude Code personal settings
 .claude/settings.local.json
