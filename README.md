@@ -2,6 +2,12 @@
 
 Sift turns messy app reviews into ranked, cited product themes. The demo analyzes public Google Play reviews of **CRED**, an Indian fintech app.
 
+**Live demo:** https://siftt-ai.streamlit.app/
+
+![Themes dashboard](docs/dashboard.jpg)
+
+![Ask with citations](docs/ask.jpg)
+
 ## What it does
 
 1. **Fetches** public Play Store reviews and normalizes them to one schema. Reviewer names and photos are dropped.
@@ -47,6 +53,8 @@ Pipeline steps can also run one at a time: `fetch`, `enrich`, `themes`. Enrichme
 | `SIFT_ENRICH_MODEL` / `SIFT_THEME_MODEL` / `SIFT_ASK_MODEL` | No | Haiku 5.5 / Opus 5.5 / Opus 5.5 | Model per step |
 
 All settings are in `sift/config.py`.
+
+On Streamlit Community Cloud, put `ANTHROPIC_API_KEY = "sk-ant-..."` at the top level of the app's Secrets (no `[section]` header) so it is exposed as an environment variable.
 
 ## Project layout
 

@@ -31,3 +31,9 @@ Key product and technical decisions, and why.
 **Cache enrichment per review.** API calls cost money and can fail. The cache makes the run resumable and stops failures from forcing a full re-run.
 
 **Drop reviewer names and photos at ingest.** Sift doesn't need them, and not storing personal data is the safest default.
+
+## Known limitations
+
+**A few quotes are not verbatim.** In the full run, 18 of 6,056 quotes (0.3%) don't appear word-for-word in the source review: the model stitched fragments together. I left them in for the MVP. The fix is a post-check that drops or re-extracts any quote that isn't a substring of its review.
+
+**The public demo spends my API credits.** Anyone can use Ask on the live app. Rather than add auth, the mitigation is a monthly spend limit on the API key, which keeps the demo frictionless.
