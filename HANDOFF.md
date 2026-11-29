@@ -2,7 +2,7 @@
 
 Read this first if you are a fresh session with no chat history. Also read `README.md` (user-facing overview) and `DECISIONS.md` (why things are the way they are).
 
-_Last updated: 2026-11-28._
+_Last updated: 2026-11-29._
 
 ## What it is
 
@@ -38,7 +38,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env             # locally; in the cloud set env vars instead
 
-pytest                           # 18 tests, no API calls, no key needed
+pytest                           # 27 tests, no API calls, no key needed
 streamlit run app.py             # dashboard works without a key; Ask needs ANTHROPIC_API_KEY
 
 # Pipeline (costs money, needs network to Play Store + Anthropic):
@@ -56,6 +56,7 @@ Cloud-session notes:
 - Full pipeline built and run on 2,979 CRED reviews → 6,056 feedback units, 20 themes (committed in `data/processed/`)
 - Dashboard: KPIs, themes table, trend, drill-down to quotes, filters
 - Ask: cited answers; "no citation, no answer" enforced in code
+- Ask capped per browser session (`SIFT_ASK_SESSION_LIMIT`, default 5); reruns reuse the stored answer instead of re-calling Claude
 - Deployed and verified in the browser (both tabs work, Ask returns cited answers)
 - README with live link + screenshots (`docs/`); DECISIONS.md incl. known limitations
 
@@ -65,17 +66,16 @@ Nothing half-done. The working tree was clean at handoff.
 
 ## Next tasks (priority order)
 
-1. **Rate-limit Ask per session.** The demo is public and Ask spends the owner's API credits. Add a simple per-session cap in `app.py` (e.g. N questions per session via `st.session_state`, threshold in `config.py`), with a friendly message when hit. Add a test for the limit logic.
-2. **Verbatim-quote post-check in `enrich.py`.** Drop or re-extract any unit whose `quote` is not a substring of its source review (normalize whitespace and case). Add tests. Note: it fixes future runs. Cleaning the existing 18 bad quotes needs `data/raw/`, which only exists on the owner's laptop.
-3. **CSV upload source.** Let a visitor upload a CSV of feedback and run a small capped pipeline on it, so interviewers can try their own data. Watch cost: cap rows and reuse the rate limit.
-4. **New-theme detection (v2).** Flag units far from any centroid and propose new themes for approval. See the K-means vs HDBSCAN note in DECISIONS.md.
+1. **Verbatim-quote post-check in `enrich.py`.** Drop or re-extract any unit whose `quote` is not a substring of its source review (normalize whitespace and case). Add tests. Note: it fixes future runs. Cleaning the existing 18 bad quotes needs `data/raw/`, which only exists on the owner's laptop.
+2. **CSV upload source.** Let a visitor upload a CSV of feedback and run a small capped pipeline on it, so interviewers can try their own data. Watch cost: cap rows and reuse the rate limit.
+3. **New-theme detection (v2).** Flag units far from any centroid and propose new themes for approval. See the K-means vs HDBSCAN note in DECISIONS.md.
 
 Owner action (not code): set a monthly spend limit on the Anthropic key (console → Settings → Limits). DECISIONS.md already names this as the mitigation for public Ask.
 
 ## Known issues
 
 - 18 of 6,056 quotes (0.3%) are not verbatim: the model stitched fragments together (task 2).
-- Ask has no rate limit or auth (task 1).
+- Ask's per-session cap resets on a new tab or refresh, and there's no auth. The spend limit on the key is the real backstop.
 - Date-range KPI text truncates on narrow screens ("25 May – 22 N…"). Cosmetic.
 - K-means forces every unit into a theme, so there is no "other/noise" bucket.
 
@@ -88,7 +88,7 @@ Optional (defaults in `sift/config.py`):
 - `SIFT_APP_ID`, `SIFT_APP_NAME`
 - `SIFT_REVIEW_COUNT`, `SIFT_REVIEW_LANG`, `SIFT_REVIEW_COUNTRY`, `SIFT_MIN_REVIEW_WORDS`
 - `SIFT_ENRICH_MODEL`, `SIFT_THEME_MODEL`, `SIFT_ASK_MODEL`, `SIFT_EMBED_MODEL`
-- `SIFT_ENRICH_WORKERS`, `SIFT_NUM_CLUSTERS`, `SIFT_SAMPLES_PER_CLUSTER`, `SIFT_ASK_TOP_K`
+- `SIFT_ENRICH_WORKERS`, `SIFT_NUM_CLUSTERS`, `SIFT_SAMPLES_PER_CLUSTER`, `SIFT_ASK_TOP_K`, `SIFT_ASK_SESSION_LIMIT`
 
 ## Working agreements (from the owner)
 

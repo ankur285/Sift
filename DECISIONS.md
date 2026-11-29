@@ -36,4 +36,4 @@ Key product and technical decisions, and why.
 
 **A few quotes are not verbatim.** In the full run, 18 of 6,056 quotes (0.3%) don't appear word-for-word in the source review: the model stitched fragments together. I left them in for the MVP. The fix is a post-check that drops or re-extracts any quote that isn't a substring of its review.
 
-**The public demo spends my API credits.** Anyone can use Ask on the live app. Rather than add auth, the mitigation is a monthly spend limit on the API key, which keeps the demo frictionless.
+**The public demo spends my API credits.** Anyone can use Ask on the live app. Rather than add auth, which would add friction for interviewers, there are two layers. Ask is capped at 5 questions per browser session (`SIFT_ASK_SESSION_LIMIT`, 0 turns it off). A question counts when Claude is called, even if the call fails, because a failed call can still be billed. Reruns reuse the stored answer, so changing a filter doesn't re-ask and re-bill the same question. The cap is a speed bump, not security: a new tab or a refresh starts a fresh session. The real backstop is a monthly spend limit on the API key.
