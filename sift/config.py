@@ -37,6 +37,8 @@ ENRICH_WORKERS = int(os.getenv("SIFT_ENRICH_WORKERS", "8"))
 NUM_CLUSTERS = int(os.getenv("SIFT_NUM_CLUSTERS", "20"))
 SAMPLES_PER_CLUSTER = int(os.getenv("SIFT_SAMPLES_PER_CLUSTER", "12"))
 ASK_TOP_K = int(os.getenv("SIFT_ASK_TOP_K", "25"))
+# Ask spends the owner's API credits on a public demo: cap questions per browser session. 0 = no cap.
+ASK_SESSION_LIMIT = int(os.getenv("SIFT_ASK_SESSION_LIMIT", "5"))
 
 # Product areas the tagger may choose from. Tuned for a fintech app; edit for another app.
 PRODUCT_AREAS = [

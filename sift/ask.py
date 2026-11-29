@@ -72,3 +72,19 @@ def answer_question(client: anthropic.Anthropic, question: str, excerpts: list[d
         max_tokens=8000,
     )
     return resolve_citations(payload, excerpts)
+
+
+def questions_left(asked: int, limit: int) -> int | None:
+    """Questions this session may still ask. None means no cap (limit <= 0)."""
+    if limit <= 0:
+        return None
+    return max(limit - asked, 0)
+
+
+def needs_new_answer(question: str, last_question: str | None, left: int | None) -> bool:
+    """Call Claude only for a new, non-empty question while quota remains.
+
+    Streamlit reruns the script on every interaction and the text box keeps its value,
+    so without the last-question check a filter change would re-ask (and re-bill) the same question.
+    """
+    return bool(question) and question != last_question and left != 0

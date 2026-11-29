@@ -11,7 +11,7 @@ import pandas as pd
 import streamlit as st
 
 from sift import config
-from sift.ask import answer_question, retrieve
+from sift.ask import answer_question, needs_new_answer, questions_left, retrieve
 from sift.embed import embed_query
 from sift.io import read_json
 from sift.llm import LLMError, get_client
@@ -97,20 +97,47 @@ def ask_tab(units: pd.DataFrame, embeddings: np.ndarray) -> None:
         st.warning("Set ANTHROPIC_API_KEY to enable Ask.")
         return
 
-    question = st.text_input("Question", placeholder="Why are people unhappy with bill payments?")
-    if not question:
+    # Per-session cap: the public demo spends the owner's API credits.
+    state = st.session_state
+    state.setdefault("ask_count", 0)
+    state.setdefault("ask_last", None)  # {"question", "result", "error"}: reruns reuse it instead of re-calling Claude
+    limit = config.ASK_SESSION_LIMIT
+    left = questions_left(state.ask_count, limit)
+    if left == 0:
+        st.info(
+            f"You've used all {limit} questions for this session. Thanks for trying Sift! "
+            "The Themes tab is still open to explore."
+        )
+    elif left is not None:
+        st.caption(f"{left} of {limit} questions left this session.")
+
+    question = st.text_input(
+        "Question", placeholder="Why are people unhappy with bill payments?", disabled=left == 0
+    ).strip()
+    last = state.ask_last
+    if needs_new_answer(question, last and last["question"], left):
+        state.ask_count += 1  # count before calling: a failed call may still be billed
+        state.ask_last = {"question": question, "result": None, "error": None}
+        records = units.assign(date=units["date"].dt.date.astype(str)).to_dict("records")
+        with st.spinner("Searching reviews..."):
+            query_vector = embed_query(question, config.EMBED_MODEL)
+            excerpts = retrieve(query_vector, embeddings, records, config.ASK_TOP_K)
+            try:
+                state.ask_last["result"] = answer_question(get_client(), question, excerpts, model=config.ASK_MODEL)
+            except (LLMError, anthropic.APIError) as e:
+                state.ask_last["error"] = str(e)
+        st.rerun()  # redraw so the "questions left" counter is current
+
+    # Show the stored answer for the question in the box (or the final one once the cap is hit).
+    if not last or (last["question"] != question and left != 0):
         return
+    if last["error"]:
+        st.error(f"Couldn't answer right now: {last['error']}")
+        return
+    render_answer(last["result"])
 
-    records = units.assign(date=units["date"].dt.date.astype(str)).to_dict("records")
-    with st.spinner("Searching reviews..."):
-        query_vector = embed_query(question, config.EMBED_MODEL)
-        excerpts = retrieve(query_vector, embeddings, records, config.ASK_TOP_K)
-        try:
-            result = answer_question(get_client(), question, excerpts, model=config.ASK_MODEL)
-        except (LLMError, anthropic.APIError) as e:
-            st.error(f"Couldn't answer right now: {e}")
-            return
 
+def render_answer(result: dict) -> None:
     st.markdown(result["answer"])
     if result["citations"]:
         with st.expander(f"Sources ({len(result['citations'])})", expanded=True):

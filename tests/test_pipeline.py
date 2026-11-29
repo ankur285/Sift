@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from pydantic import ValidationError
 
-from sift.ask import NO_ANSWER, resolve_citations, retrieve
+from sift.ask import NO_ANSWER, needs_new_answer, questions_left, resolve_citations, retrieve
 from sift.enrich import build_schema, to_units
 from sift.fetch import normalize_review
 from sift.llm import LLMError
@@ -128,3 +128,29 @@ def test_retrieve_returns_most_similar_first():
     units = [{"id": "a"}, {"id": "b"}, {"id": "c"}]
     top = retrieve(np.array([0.0, 1.0]), embeddings, units, top_k=2)
     assert [u["id"] for u in top] == ["b", "c"]
+
+
+# --- ask rate limit ---
+
+@pytest.mark.parametrize("asked, left", [(0, 5), (4, 1), (5, 0), (9, 0)])
+def test_questions_left_counts_down_and_stops_at_zero(asked, left):
+    assert questions_left(asked, limit=5) == left
+
+
+@pytest.mark.parametrize("limit", [0, -1])
+def test_zero_or_negative_limit_means_no_cap(limit):
+    assert questions_left(100, limit) is None
+
+
+def test_new_question_with_quota_calls_claude():
+    assert needs_new_answer("Why do payments fail?", last_question=None, left=3)
+    assert needs_new_answer("Why do payments fail?", last_question=None, left=None)
+
+
+def test_same_question_on_rerun_does_not_call_claude_again():
+    assert not needs_new_answer("Why do payments fail?", last_question="Why do payments fail?", left=3)
+
+
+def test_no_call_when_quota_used_up_or_question_empty():
+    assert not needs_new_answer("Another question", last_question="Why do payments fail?", left=0)
+    assert not needs_new_answer("", last_question=None, left=3)
