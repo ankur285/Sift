@@ -34,6 +34,6 @@ Key product and technical decisions, and why.
 
 ## Known limitations
 
-**A few quotes are not verbatim.** In the full run, 18 of 6,056 quotes (0.3%) don't appear word-for-word in the source review: the model stitched fragments together. I left them in for the MVP. The fix is a post-check that drops or re-extracts any quote that isn't a substring of its review.
+**A few quotes are not verbatim.** In the full run, 18 of 6,056 quotes (0.3%) don't appear word-for-word in the source review: the model stitched fragments together. `enrich` now drops any unit whose quote isn't a substring of its review, ignoring case and whitespace. I chose dropping over re-extracting: it's 0.3% of units, and re-extracting would mean another paid call per bad quote. The check also runs over cached units, so re-running `enrich` then `themes` on the laptop cleans the committed data without new enrich calls. The committed `data/processed/` files still contain the 18 until that re-run happens.
 
 **The public demo spends my API credits.** Anyone can use Ask on the live app. Rather than add auth, the mitigation is a monthly spend limit on the API key, which keeps the demo frictionless.

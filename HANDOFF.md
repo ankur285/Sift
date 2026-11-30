@@ -2,7 +2,7 @@
 
 Read this first if you are a fresh session with no chat history. Also read `README.md` (user-facing overview) and `DECISIONS.md` (why things are the way they are).
 
-_Last updated: 2026-11-28._
+_Last updated: 2026-11-30._
 
 ## What it is
 
@@ -38,7 +38,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env             # locally; in the cloud set env vars instead
 
-pytest                           # 18 tests, no API calls, no key needed
+pytest                           # 26 tests, no API calls, no key needed
 streamlit run app.py             # dashboard works without a key; Ask needs ANTHROPIC_API_KEY
 
 # Pipeline (costs money, needs network to Play Store + Anthropic):
@@ -66,7 +66,7 @@ Nothing half-done. The working tree was clean at handoff.
 ## Next tasks (priority order)
 
 1. **Rate-limit Ask per session.** The demo is public and Ask spends the owner's API credits. Add a simple per-session cap in `app.py` (e.g. N questions per session via `st.session_state`, threshold in `config.py`), with a friendly message when hit. Add a test for the limit logic.
-2. **Verbatim-quote post-check in `enrich.py`.** Drop or re-extract any unit whose `quote` is not a substring of its source review (normalize whitespace and case). Add tests. Note: it fixes future runs. Cleaning the existing 18 bad quotes needs `data/raw/`, which only exists on the owner's laptop.
+2. **Clean the committed data (owner, on the laptop).** The verbatim-quote check is built: `enrich` drops units whose quote isn't in the source review, cached units included. Run `python -m sift.pipeline enrich` and then `python -m sift.pipeline themes` on the laptop (it has `data/raw/` and the cache), then commit `data/processed/`. Enrich makes no new calls for cached reviews. `themes` re-runs embeddings and one theme-naming call.
 3. **CSV upload source.** Let a visitor upload a CSV of feedback and run a small capped pipeline on it, so interviewers can try their own data. Watch cost: cap rows and reuse the rate limit.
 4. **New-theme detection (v2).** Flag units far from any centroid and propose new themes for approval. See the K-means vs HDBSCAN note in DECISIONS.md.
 
@@ -74,7 +74,7 @@ Owner action (not code): set a monthly spend limit on the Anthropic key (console
 
 ## Known issues
 
-- 18 of 6,056 quotes (0.3%) are not verbatim: the model stitched fragments together (task 2).
+- 18 of 6,056 committed quotes (0.3%) are not verbatim. The check that drops them exists, but `data/processed/` hasn't been regenerated yet (task 2).
 - Ask has no rate limit or auth (task 1).
 - Date-range KPI text truncates on narrow screens ("25 May – 22 N…"). Cosmetic.
 - K-means forces every unit into a theme, so there is no "other/noise" bucket.
