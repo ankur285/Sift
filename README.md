@@ -8,6 +8,8 @@ Sift turns messy app reviews into ranked, cited product themes. The demo analyze
 
 ![Ask with citations](docs/ask.jpg)
 
+![Try your data: themes from an uploaded CSV](docs/upload.jpg)
+
 ## What it does
 
 1. **Fetches** public Play Store reviews and normalizes them to one schema. Reviewer names and photos are dropped.
