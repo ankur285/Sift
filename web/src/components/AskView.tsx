@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState } from "react";
 import { api, apiUrl, postJson } from "../api";
 import type { AppCard, AskResult, Citation } from "../types";
+import { parseAnswer } from "../answer";
 import { longDate } from "../format";
 import { Card, SectionTitle } from "./Layout";
 
@@ -111,9 +112,7 @@ export function AskView({ apps, slug, onSelect }: {
           <Card className="p-5">
             <div className="flex items-center justify-between"><span className="text-xs font-medium uppercase tracking-wide text-ink-3">Answer</span><span className="rounded-full bg-[#00b894]/15 px-2 py-0.5 text-[11px] font-medium text-[#00785f]">Every claim cited</span></div>
             <div className="mt-2 space-y-3 text-[15px] leading-relaxed">
-              {result.answer.split(/\n\s*\n/).map((para, i) => (
-                <p key={i}><CitedText text={para} onCite={cite} focused={focused} /></p>
-              ))}
+              <AnswerBody text={result.answer} onCite={cite} focused={focused} />
             </div>
           </Card>
           {result.citations.length > 0 && (
@@ -132,11 +131,33 @@ export function AskView({ apps, slug, onSelect }: {
   );
 }
 
-function CitedText({ text, onCite, focused }: { text: string; onCite: (n: number) => void; focused: number | null }) {
-  const parts = text.split(/(\[\d+\])/);
+type CiteProps = { onCite: (n: number) => void; focused: number | null };
+
+/** Renders the answer's paragraphs and bullet lists, with citation chips and **bold** inline. */
+function AnswerBody({ text, ...cite }: { text: string } & CiteProps) {
+  return (
+    <>
+      {parseAnswer(text).map((b, i) =>
+        b.kind === "ul" ? (
+          <ul key={i} className="list-disc space-y-1.5 pl-5">
+            {b.lines.map((l, j) => <li key={j}><CitedText text={l} {...cite} /></li>)}
+          </ul>
+        ) : (
+          <p key={i}><CitedText text={b.lines.join(" ")} {...cite} /></p>
+        ),
+      )}
+    </>
+  );
+}
+
+function CitedText({ text, onCite, focused }: { text: string } & CiteProps) {
+  const parts = text.split(/(\[\d+\]|\*\*[^*]+\*\*)/);
   return (
     <>
       {parts.map((part, i) => {
+        if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+          return <strong key={i} className="font-semibold">{part.slice(2, -2)}</strong>;
+        }
         const m = part.match(/^\[(\d+)\]$/);
         if (!m) return <Fragment key={i}>{part}</Fragment>;
         const n = Number(m[1]);

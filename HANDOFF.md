@@ -10,7 +10,7 @@ Sift turns public Google Play reviews into ranked, cited product themes. Example
 
 - Repo: https://github.com/ankur285/Sift (public)
 - Live app: https://siftt-ai.streamlit.app/ (Streamlit Community Cloud, deploys from `main`, CRED only)
-- New web app (branch `feat/web-redesign`): React front end in `web/`, FastAPI in `api/`, one Docker container for Hugging Face Spaces. Not deployed yet.
+- New web app (branch `feat/web-redesign`): https://sift-web-1cqw.onrender.com/ (static site) + https://sift-api-a9r1.onrender.com (API, Ask and uploads only). Both free on Render, created from `render.yaml` via the public repo URL, so there's **no auto-deploy**: after pushing, use Manual Deploy on each changed service (or Manual sync on the Blueprint).
 
 ## Stack
 
@@ -68,8 +68,9 @@ Cloud-session notes:
 ## In progress
 
 Web redesign on branch `feat/web-redesign` (not merged, not pushed):
-- Done: React front end (design approved by the owner), FastAPI backend with tests, 5 example apps processed, Dockerfile.
-- Next: deploy to Hugging Face Spaces (Docker SDK, port 7860, `ANTHROPIC_API_KEY` as a Space secret), verify live, new screenshots, then switch the README link over from Streamlit.
+- Done: React front end (design approved), FastAPI backend, 5 example apps, deployed on Render and verified live (dashboards, a real Ask, a real upload within the 512 MB free memory).
+- Next: owner review of the live site, new screenshots, merge to `main`, switch the README link from Streamlit.
+- After changing data: `python -m scripts.export_static` to refresh `web/public/data/`.
 
 ## Next tasks (priority order)
 

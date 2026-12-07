@@ -2,7 +2,7 @@
 
 Sift turns messy app reviews into ranked, cited product themes. The demo analyzes public Google Play reviews of five Indian consumer apps: **CRED**, **Paytm** and **Google Pay** (fintech), and **Zomato** and **Swiggy** (food delivery).
 
-**Live demo:** https://siftt-ai.streamlit.app/ (the original Streamlit version, CRED only; the new web app is being deployed to Hugging Face Spaces)
+**Live demo:** https://sift-web-1cqw.onrender.com/ (new web app, being verified) · https://siftt-ai.streamlit.app/ (original Streamlit version, CRED only)
 
 ![Themes dashboard](docs/dashboard.jpg)
 
@@ -51,7 +51,9 @@ pytest
 
 Pipeline steps can also run one at a time: `fetch`, `enrich`, `themes`. Enrichment is cached per review, so an interrupted run resumes without paying twice.
 
-**Docker** (what Hugging Face Spaces runs): `docker build -t sift .` then `docker run -p 7860:7860 -e ANTHROPIC_API_KEY=... sift`.
+**Deploy (Render, free):** `render.yaml` defines two services: a static site (`web/`, with every dashboard baked in as JSON by `python -m scripts.export_static`) and a small API (`api/`) used only by Ask and uploads. The API's `ANTHROPIC_API_KEY` is set in the Render dashboard. The free API sleeps after 15 idle minutes; the page pings it on load so it's usually awake by the time someone asks a question.
+
+**Docker** (optional, one container with both): `docker build -t sift .` then `docker run -p 7860:7860 -e ANTHROPIC_API_KEY=... sift`.
 
 ## Environment variables
 
@@ -65,6 +67,8 @@ Pipeline steps can also run one at a time: `fetch`, `enrich`, `themes`. Enrichme
 | `SIFT_UPLOAD_MAX_ROWS` | No | `200` | Rows analyzed per uploaded CSV |
 | `SIFT_UPLOAD_DAILY_LIMIT` | No | `10` | Uploads per day across all visitors (0 = no cap) |
 | `SIFT_UPLOAD_CLIENT_DAILY_LIMIT` | No | `1` | Uploads per visitor IP per day (web app) |
+| `SIFT_CORS_ORIGINS` / `SIFT_CORS_ORIGIN_REGEX` | No | — | Front-end origins allowed to call the API from another domain |
+| `VITE_API_URL` | No (front-end build) | same origin | API address when it's on another domain |
 
 All settings are in `sift/config.py`; which apps are analysed, and how many reviews each, is in `sift/apps.py`.
 
@@ -89,7 +93,8 @@ web/           # React + Vite + Tailwind front end
 data/<app>/    # per-app data; processed/ is committed
 app.py         # original Streamlit dashboard (CRED)
 Dockerfile     # one container: built front end + API
-tests/         # pure-logic and API tests
+tests/         # pure-logic and API tests (front end: cd web && npm test)
+render.yaml    # Render deploy: static site + API
 ```
 
 ## Roadmap (v2)
