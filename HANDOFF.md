@@ -38,7 +38,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env             # locally; in the cloud set env vars instead
 
-pytest                           # 35 tests, no API calls, no key needed
+pytest                           # 59 tests, no API calls, no key needed
 streamlit run app.py             # dashboard works without a key; Ask needs ANTHROPIC_API_KEY
 
 # Pipeline (costs money, needs network to Play Store + Anthropic):
@@ -56,6 +56,7 @@ Cloud-session notes:
 - Full pipeline built and run on 2,979 CRED reviews → 6,044 feedback units (12 non-verbatim quotes removed), 20 themes (committed in `data/processed/`)
 - Dashboard: KPIs, themes table, trend, drill-down to quotes, filters
 - Ask: cited answers; "no citation, no answer" enforced in code
+- Try your data: CSV upload runs the pipeline live, in memory (`sift/upload.py`), capped at 200 rows, 1 upload/session, 10/day
 - Ask capped per browser session (`SIFT_ASK_SESSION_LIMIT`, default 5); reruns reuse the stored answer instead of re-calling Claude
 - Deployed and verified in the browser (both tabs work, Ask returns cited answers)
 - README with live link + screenshots (`docs/`); DECISIONS.md incl. known limitations
@@ -66,13 +67,13 @@ Nothing half-done. The working tree was clean at handoff.
 
 ## Next tasks (priority order)
 
-1. **CSV upload source.** Let a visitor upload a CSV of feedback and run a small capped pipeline on it, so interviewers can try their own data. Watch cost: cap rows and reuse the rate limit.
-2. **New-theme detection (v2).** Flag units far from any centroid and propose new themes for approval. See the K-means vs HDBSCAN and re-clustering notes in DECISIONS.md: don't re-cluster from scratch, it reshuffles every theme.
+1. **New-theme detection (v2).** Flag units far from any centroid and propose new themes for approval. See the K-means vs HDBSCAN and re-clustering notes in DECISIONS.md: don't re-cluster from scratch, it reshuffles every theme.
 
 Owner action (not code): set a monthly spend limit on the Anthropic key (console → Settings → Limits). DECISIONS.md already names this as the mitigation for public Ask.
 
 ## Known issues
 
+- Upload caps (1 per session, 10/day) live in memory: a refresh or app restart resets them. The spend limit on the key is the backstop.
 - Ask's per-session cap resets on a new tab or refresh, and there's no auth. The spend limit on the key is the real backstop.
 - Date-range KPI text truncates on narrow screens ("25 May – 22 N…"). Cosmetic.
 - K-means forces every unit into a theme, so there is no "other/noise" bucket.

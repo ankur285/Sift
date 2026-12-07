@@ -15,6 +15,7 @@ Sift turns messy app reviews into ranked, cited product themes. The demo analyze
 3. **Builds themes**: it embeds unit summaries, clusters them with k-means, and has Claude name each cluster inside a 2-level taxonomy (category → theme).
 4. **Dashboard** (Streamlit): themes ranked by volume, % negative, average rating, a trend over time, and a drill-down to raw quotes.
 5. **Ask**: answers questions in plain English using only retrieved feedback, with numbered citations. The rule is enforced in code: if an answer has no valid citation, Sift shows no answer.
+6. **Try your data**: upload a CSV (a `text` column, optional `date` and `rating`) and the same pipeline runs live on it, in memory: themes and cited Ask for your own feedback in 1-2 minutes. A sample CSV is offered for anyone without one. It's capped at 200 rows, one upload per visit and 10 uploads a day, because it runs on the owner's API key.
 
 ## Why it exists
 
@@ -51,6 +52,9 @@ Pipeline steps can also run one at a time: `fetch`, `enrich`, `themes`. Enrichme
 | `SIFT_REVIEW_COUNT` | No | `3000` | Reviews to fetch |
 | `SIFT_NUM_CLUSTERS` | No | `20` | Number of themes |
 | `SIFT_ENRICH_MODEL` / `SIFT_THEME_MODEL` / `SIFT_ASK_MODEL` | No | Haiku 5.5 / Opus 5.5 / Opus 5.5 | Model per step |
+| `SIFT_ASK_SESSION_LIMIT` | No | `5` | Ask questions per browser session (0 = no cap) |
+| `SIFT_UPLOAD_MAX_ROWS` | No | `200` | Rows analyzed per uploaded CSV |
+| `SIFT_UPLOAD_DAILY_LIMIT` | No | `10` | Uploads per day across all visitors (0 = no cap) |
 
 All settings are in `sift/config.py`.
 
@@ -65,6 +69,7 @@ sift/
   embed.py     # local embeddings (fastembed)
   themes.py    # k-means + theme naming (Claude Opus)
   ask.py       # retrieval + cited answers
+  upload.py    # "Try your data": CSV parsing, caps, in-memory pipeline
   llm.py       # one helper for all Claude calls
   pipeline.py  # CLI entry point
 app.py         # Streamlit dashboard
