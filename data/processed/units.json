@@ -247,19 +247,6 @@
     "theme_id": 2
   },
   {
-    "unit_id": "59c1228a-da0a-47e5-8e17-541484eacefb#1",
-    "review_id": "59c1228a-da0a-47e5-8e17-541484eacefb",
-    "date": "2026-11-21",
-    "rating": 1,
-    "source": "play_store",
-    "type": "complaint",
-    "sentiment": "negative",
-    "product_area": "ui_ux",
-    "summary": "Interface is complicated and distracting",
-    "quote": "distract user with complicated interface designed to show more ads",
-    "theme_id": 18
-  },
-  {
     "unit_id": "59c1228a-da0a-47e5-8e17-541484eacefb#2",
     "review_id": "59c1228a-da0a-47e5-8e17-541484eacefb",
     "date": "2026-11-21",
@@ -713,19 +700,6 @@
     "summary": "No cashback received on a large credit card bill payment",
     "quote": "not a single rs cashback even on payment of 25000 credit card bill",
     "theme_id": 2
-  },
-  {
-    "unit_id": "75144c67-6c16-4333-b010-56dd7f7ad784#1",
-    "review_id": "75144c67-6c16-4333-b010-56dd7f7ad784",
-    "date": "2026-11-20",
-    "rating": 2,
-    "source": "play_store",
-    "type": "complaint",
-    "sentiment": "negative",
-    "product_area": "rewards_cashback",
-    "summary": "Reward vouchers are useless and rewards have degraded",
-    "quote": "rewards getting degraded day by day. useless vouchers.",
-    "theme_id": 14
   },
   {
     "unit_id": "75144c67-6c16-4333-b010-56dd7f7ad784#2",
@@ -28353,19 +28327,6 @@
     "theme_id": 2
   },
   {
-    "unit_id": "baf72d4f-1c67-408d-9fb4-92be9f7cd7cf#1",
-    "review_id": "baf72d4f-1c67-408d-9fb4-92be9f7cd7cf",
-    "date": "2026-09-07",
-    "rating": 1,
-    "source": "play_store",
-    "type": "complaint",
-    "sentiment": "negative",
-    "product_area": "other",
-    "summary": "Reviewer lowered rating and will not recommend app",
-    "quote": "Giving 1 star from 5 stars given earlier. I will not recommend it at all.",
-    "theme_id": 3
-  },
-  {
     "unit_id": "c919a339-aca6-4279-b8b5-c2c11d0b7eae#0",
     "review_id": "c919a339-aca6-4279-b8b5-c2c11d0b7eae",
     "date": "2026-09-07",
@@ -31575,19 +31536,6 @@
     "summary": "Unable to obtain NOC for closed loans through app",
     "quote": "can't even take noc for the loans closed",
     "theme_id": 15
-  },
-  {
-    "unit_id": "41906227-89b2-440c-97cd-dda041d6d11e#0",
-    "review_id": "41906227-89b2-440c-97cd-dda041d6d11e",
-    "date": "2026-08-31",
-    "rating": 5,
-    "source": "play_store",
-    "type": "praise",
-    "sentiment": "positive",
-    "product_area": "ui_ux",
-    "summary": "Interface is simple and comfortable to use",
-    "quote": "ইন্টারফেস খুব সহজ এবং ব্যবহার করাও বেশ আরামদায়ক",
-    "theme_id": 8
   },
   {
     "unit_id": "41906227-89b2-440c-97cd-dda041d6d11e#1",
@@ -38738,19 +38686,6 @@
     "summary": "User finds the product a good, valuable purchase",
     "quote": "good purchase valuable product",
     "theme_id": 0
-  },
-  {
-    "unit_id": "0cfdd230-6cca-4159-b3e1-f055a54f8b46#0",
-    "review_id": "0cfdd230-6cca-4159-b3e1-f055a54f8b46",
-    "date": "2026-08-13",
-    "rating": 1,
-    "source": "play_store",
-    "type": "complaint",
-    "sentiment": "negative",
-    "product_area": "rewards_cashback",
-    "summary": "Cashback received on credit card payments far lower than expected",
-    "quote": "₹100 cash back when I pay by credit I got only 3 or 4₹ and it's not single times. it happens forever",
-    "theme_id": 2
   },
   {
     "unit_id": "07955b11-2512-44d8-821a-3fc97da558ec#0",
@@ -46304,19 +46239,6 @@
     "summary": "Cashback rewards are tiny, only 2-5 rupees after large bill payments",
     "quote": "even after paying 1L credit card bill, it gives you hardly 2-5rs cash back",
     "theme_id": 2
-  },
-  {
-    "unit_id": "d1502018-cc6d-4251-a004-666a4eba7de2#1",
-    "review_id": "d1502018-cc6d-4251-a004-666a4eba7de2",
-    "date": "2026-07-28",
-    "rating": 1,
-    "source": "play_store",
-    "type": "complaint",
-    "sentiment": "negative",
-    "product_area": "rewards_cashback",
-    "summary": "Offers are useless, with rewards consisting of new cards or worthless items",
-    "quote": "useless offers and pathetic reward system. just gives ton of new credit cards or useless stuffs.",
-    "theme_id": 14
   },
   {
     "unit_id": "d1502018-cc6d-4251-a004-666a4eba7de2#2",
@@ -54286,19 +54208,6 @@
     "summary": "Did not receive a credit card despite applying",
     "quote": "I didn’t receive a credit card from Cred this time",
     "theme_id": 15
-  },
-  {
-    "unit_id": "b3b26a75-98d7-4dd9-b3f8-cd592b6cb62b#2",
-    "review_id": "b3b26a75-98d7-4dd9-b3f8-cd592b6cb62b",
-    "date": "2026-07-09",
-    "rating": 5,
-    "source": "play_store",
-    "type": "praise",
-    "sentiment": "positive",
-    "product_area": "loans_credit",
-    "summary": "Calls CRED the king of credit cards",
-    "quote": "\"CRED\" the king of credit cards",
-    "theme_id": 16
   },
   {
     "unit_id": "b95c14ff-3ccf-4194-a037-87cc0783fd43#0",
@@ -62881,19 +62790,6 @@
     "theme_id": 12
   },
   {
-    "unit_id": "1eb692e4-99bd-4834-bb2c-1d284aa86f8d#2",
-    "review_id": "1eb692e4-99bd-4834-bb2c-1d284aa86f8d",
-    "date": "2026-06-23",
-    "rating": 1,
-    "source": "play_store",
-    "type": "complaint",
-    "sentiment": "negative",
-    "product_area": "other",
-    "summary": "Reviewer calls the app a cheat and advises others to avoid it",
-    "quote": "they are cheater. better to avoid this 3rd party app. They are really cheater.",
-    "theme_id": 3
-  },
-  {
     "unit_id": "2fcb8da6-65a4-406c-bf79-d44d31e31d1e#0",
     "review_id": "2fcb8da6-65a4-406c-bf79-d44d31e31d1e",
     "date": "2026-06-23",
@@ -63295,19 +63191,6 @@
     "summary": "Cred cash rewards no longer usable to offset credit card bill",
     "quote": "first they used to reward you by cred cash which can be used to deduct from credit card bill, but now it is a joke",
     "theme_id": 10
-  },
-  {
-    "unit_id": "e496a000-a170-4a6f-9679-8a1a3288931a#1",
-    "review_id": "e496a000-a170-4a6f-9679-8a1a3288931a",
-    "date": "2026-06-23",
-    "rating": 1,
-    "source": "play_store",
-    "type": "complaint",
-    "sentiment": "negative",
-    "product_area": "other",
-    "summary": "Overall app quality has declined, reviewer plans to uninstall",
-    "quote": "It used to be a cool app, but now it is a joke, so planning to uninstall this app ASAP.",
-    "theme_id": 9
   },
   {
     "unit_id": "07fb0b51-99cd-4c0b-bccb-7021e58e88d9#0",
@@ -68183,19 +68066,6 @@
     "summary": "App shows all spends and dues, preventing missed payments",
     "quote": "All your spends and dues can show you on this app. this app make me tention free. there is no chance to forget and dues by using this app.",
     "theme_id": 12
-  },
-  {
-    "unit_id": "7a4c07a1-1ab4-455e-a665-c76c19c5db3a#1",
-    "review_id": "7a4c07a1-1ab4-455e-a665-c76c19c5db3a",
-    "date": "2026-06-13",
-    "rating": 5,
-    "source": "play_store",
-    "type": "praise",
-    "sentiment": "positive",
-    "product_area": "other",
-    "summary": "User finds the app trusted and recommends it to everyone",
-    "quote": "very good and trusted 💖 app. Everyone should use this app.",
-    "theme_id": 8
   },
   {
     "unit_id": "95492296-b255-4c0f-95c3-5826af39eb37#0",
@@ -73151,19 +73021,6 @@
     "theme_id": 1
   },
   {
-    "unit_id": "02cf0a7f-7d93-4417-b805-712f22d2cf37#2",
-    "review_id": "02cf0a7f-7d93-4417-b805-712f22d2cf37",
-    "date": "2026-06-03",
-    "rating": 1,
-    "source": "play_store",
-    "type": "complaint",
-    "sentiment": "negative",
-    "product_area": "customer_support",
-    "summary": "Support promises callback in four hours but never calls back",
-    "quote": "every time when I call cred gives 4 Hour's Time after 5 Hour's Not Call",
-    "theme_id": 11
-  },
-  {
     "unit_id": "02cf0a7f-7d93-4417-b805-712f22d2cf37#3",
     "review_id": "02cf0a7f-7d93-4417-b805-712f22d2cf37",
     "date": "2026-06-03",
@@ -76711,19 +76568,6 @@
     "summary": "Reviewer calls the app worthless and advises against installing",
     "quote": "Don't Install this, I've wasted 4+ years on it. worthless, Super Money is best.",
     "theme_id": 3
-  },
-  {
-    "unit_id": "31353419-c9d7-44d9-8e43-a41e8c8fac48#0",
-    "review_id": "31353419-c9d7-44d9-8e43-a41e8c8fac48",
-    "date": "2026-05-28",
-    "rating": 3,
-    "source": "play_store",
-    "type": "complaint",
-    "sentiment": "negative",
-    "product_area": "app_performance",
-    "summary": "App does not open, only shows upgrade screen",
-    "quote": "this app is not open this only showing upgrade now",
-    "theme_id": 9
   },
   {
     "unit_id": "31353419-c9d7-44d9-8e43-a41e8c8fac48#1",
