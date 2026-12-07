@@ -66,9 +66,16 @@ def signals(rows: list[dict], total_units: int) -> list[dict]:
     return result
 
 
+def change_window_days(dates: pd.Series, max_days: int = 28) -> int:
+    """Window for "recent change": 4 weeks, or half the date range when the data covers less than 8 weeks."""
+    span = (dates.max() - dates.min()).days + 1
+    return max(1, min(max_days, span // 2))
+
+
 def overview(units: pd.DataFrame, themes: pd.DataFrame) -> dict:
     """KPIs, one row per theme (ranked by volume), headline signals and categories by volume."""
     anchor = units["date"].max()
+    window = change_window_days(units["date"])
     rows = []
     for _, theme in themes.iterrows():
         members = units[units["theme_id"] == theme["theme_id"]]
@@ -85,7 +92,7 @@ def overview(units: pd.DataFrame, themes: pd.DataFrame) -> dict:
                 "pct_negative": round(100 * counts["negative"] / len(members)),
                 "avg_rating": _rating(members["rating"].mean()),
                 "sentiment": counts,
-                "change_pct": recent_change(members, anchor),
+                "change_pct": recent_change(members, anchor, window),
             }
         )
     rows.sort(key=lambda r: r["mentions"], reverse=True)
@@ -100,6 +107,7 @@ def overview(units: pd.DataFrame, themes: pd.DataFrame) -> dict:
             "date_range": date_range_label(units["date"]),
             "pct_negative": round(100 * (units["sentiment"] == "negative").mean()),
         },
+        "change_window_days": window,  # change_pct compares the last N days with the N before
         "themes": rows,
         "signals": signals(rows, len(units)),
         # Fixed order (largest first) so each category keeps the same color across views.

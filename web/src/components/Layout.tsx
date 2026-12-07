@@ -1,24 +1,42 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { IconBadge } from "./Icon";
 
-export type View = "themes" | "ask" | "upload";
-
-const TABS: { id: View; label: string }[] = [
-  { id: "themes", label: "Themes" },
+const SECTIONS = [
+  { id: "examples", label: "Examples" },
   { id: "ask", label: "Ask" },
   { id: "upload", label: "Try your data" },
 ];
 
-export function Nav({ view }: { view: View }) {
+/** Highlights the section nearest the top of the screen. */
+function useActiveSection(): string | null {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    const onScroll = () => {
+      let current: string | null = null;
+      for (const { id } of SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) current = id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return active;
+}
+
+export function Nav() {
+  const view = useActiveSection();
   return (
     <header className="sticky top-0 z-20 bg-shell/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-6">
-        <a href="#themes" className="flex items-center gap-2 text-[17px] font-semibold tracking-tight">
+        <a href="#" className="flex items-center gap-2 text-[17px] font-semibold tracking-tight">
           <Logo /> Sift
         </a>
         {/* Black pill nav with a white active tab */}
         <nav className="flex gap-1 rounded-full bg-ink p-1 text-sm">
-          {TABS.map((t) => (
+          {SECTIONS.map((t) => (
             <a key={t.id} href={`#${t.id}`}
               className={`rounded-full px-4 py-1.5 transition-colors ${
                 view === t.id ? "bg-white font-medium text-ink" : "text-white/75 hover:text-white"

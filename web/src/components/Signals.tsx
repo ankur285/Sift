@@ -11,11 +11,13 @@ const STYLE: Record<SignalKind, { label: string; icon: string; color: string; ch
   top_praise: { label: "Top praise", icon: "heart", color: "#257de0", chip: "Strength" },
 };
 
-function headline(kind: SignalKind, t: ThemeRow): string {
+const windowLabel = (days: number) => (days === 28 ? "4 weeks" : days === 1 ? "day" : `${days} days`);
+
+function headline(kind: SignalKind, t: ThemeRow, windowDays: number): string {
   switch (kind) {
     case "biggest": return `${fmt(t.mentions)} mentions, ${t.pct_negative}% negative`;
     case "most_negative": return `${t.pct_negative}% negative across ${fmt(t.mentions)} mentions`;
-    case "rising": return `Up ${t.change_pct}% in the last 4 weeks`;
+    case "rising": return `Up ${t.change_pct}% in the last ${windowLabel(windowDays)}`;
     case "top_praise": return `${Math.round((100 * t.sentiment.positive) / t.mentions)}% positive, ${fmt(t.mentions)} mentions`;
   }
 }
@@ -37,7 +39,7 @@ export function Signals({ data, onOpen }: { data: Overview; onOpen: (id: number)
                 <span className="text-sm font-medium">{s.label}</span>
               </div>
               <h3 className="mt-3 text-[15px] font-semibold leading-snug">{theme.name}</h3>
-              <p className="mt-1 flex-1 text-xs text-ink-2">{headline(kind, theme)}</p>
+              <p className="mt-1 flex-1 text-xs text-ink-2">{headline(kind, theme, data.change_window_days)}</p>
               <div className="mt-4 flex items-center justify-between">
                 <button onClick={() => onOpen(theme_id)} className="text-xs font-medium hover:underline" style={{ color: s.color }}>
                   View theme →

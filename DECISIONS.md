@@ -47,3 +47,19 @@ Key product and technical decisions, and why.
 **Uploads stay in memory.** Uploaded rows go to Anthropic's API for analysis but are never written to the server's disk: the enrich cache is optional and off for uploads, and results live only in the visitor's browser session. The page warns visitors not to upload real customer data.
 
 **Uploads get fewer themes and generic product areas.** A few hundred units can't support 20 themes, so the count scales to about one theme per 25 units, between 4 and 10. The theme-naming prompt asks for 2-4 parent categories when there are 10 or fewer themes, so each theme doesn't end up in its own category. The fintech product areas (UPI, credit card bill...) are swapped for a generic list that fits most products.
+
+## Web app redesign (December 2026)
+
+**React + FastAPI in one container instead of Streamlit.** Streamlit got the demo live fast, but it looks like every other Streamlit app and can't do the interactions a product dashboard needs (clickable signal cards, a sticky detail panel, citation chips that jump to the source). The new front end is React + Vite + Tailwind; a small FastAPI app serves the data and also serves the built front end, so the whole site is one process in one Docker container. Hugging Face Spaces runs that container for free. The Streamlit app stays live until the new site is verified.
+
+**Same numbers in both apps.** All dashboard shaping lives in `sift/views.py`, used by the API (and earlier by the design fixtures), so the web app and any future client show identical figures.
+
+**Five example apps, not one.** With only CRED, the site read as "a CRED dashboard" instead of "a tool that works on any app's reviews". Adding Paytm and Google Pay (fintech) and Zomato and Swiggy (food delivery) shows the pipeline generalises, and gives natural comparisons between competitors. Food delivery got its own tag vocabulary (delivery time, order accuracy, refunds...), since fintech areas like "credit card bill" don't fit.
+
+**1,500 reviews for each new app.** Cost vs depth: 1,500 reviews still produce 15 solid themes, at roughly $1 per app instead of $2-3, which leaves room in the $50 monthly limit for live Ask and uploads. CRED keeps its original 3,000-review run so its themes and screenshots don't change.
+
+**Short date ranges for busy apps.** These apps get thousands of reviews a day, so the newest 1,500 cover only 10-27 days (CRED's cover 7 months). Trends are therefore daily, and the "rising complaint" signal compares the last half of the range with the first half (e.g. "last 6 days") instead of a fixed 4 weeks, which would have no baseline. Fetching older reviews would widen the window, but "newest first" is what a product team watching live feedback would want.
+
+**One page instead of tabs.** Hero line, then examples (app cards with the selected app's dashboard), then Ask, then upload. I didn't stack five full dashboards: the page would be long and repetitive, and the picker makes comparing apps one click.
+
+**Usage caps by IP in the API.** Without Streamlit sessions, the API counts Ask questions (5 per visitor per day, 60 overall) and uploads (1 per visitor per day, 10 overall) by client IP, in memory. It's easy to get around (new IP, restart), but it stops casual overuse; the monthly spend limit on the key stays the real backstop. Errors from bugs are logged and shown to visitors as a generic message, never as internals.

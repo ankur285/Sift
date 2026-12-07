@@ -10,19 +10,18 @@ load_dotenv()
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 
-# Raw + cache stay local (gitignored); processed files are committed so the
-# deployed app runs without re-processing.
-RAW_REVIEWS_PATH = DATA_DIR / "raw" / "reviews.jsonl"
-ENRICH_CACHE_PATH = DATA_DIR / "cache" / "enriched.jsonl"
-UNITS_PATH = DATA_DIR / "processed" / "units.json"
-THEMES_PATH = DATA_DIR / "processed" / "themes.json"
-EMBEDDINGS_PATH = DATA_DIR / "processed" / "embeddings.npy"
+# Each example app has its own data/<slug>/ folder (see sift/apps.py). These CRED paths
+# are kept for the Streamlit app, which only shows CRED.
+CRED_DIR = DATA_DIR / "cred"
+RAW_REVIEWS_PATH = CRED_DIR / "raw" / "reviews.jsonl"
+ENRICH_CACHE_PATH = CRED_DIR / "cache" / "enriched.jsonl"
+UNITS_PATH = CRED_DIR / "processed" / "units.json"
+THEMES_PATH = CRED_DIR / "processed" / "themes.json"
+EMBEDDINGS_PATH = CRED_DIR / "processed" / "embeddings.npy"
 SAMPLE_CSV_PATH = DATA_DIR / "sample_feedback.csv"  # made-up feedback offered on the "Try your data" tab
 
-# Source: public Google Play reviews.
-APP_ID = os.getenv("SIFT_APP_ID", "com.dreamplug.androidapp")  # CRED
+# Source: public Google Play reviews. Which apps, and how many reviews each: sift/apps.py.
 APP_NAME = os.getenv("SIFT_APP_NAME", "CRED")
-REVIEW_COUNT = int(os.getenv("SIFT_REVIEW_COUNT", "3000"))
 REVIEW_LANG = os.getenv("SIFT_REVIEW_LANG", "en")
 REVIEW_COUNTRY = os.getenv("SIFT_REVIEW_COUNTRY", "in")
 MIN_REVIEW_WORDS = int(os.getenv("SIFT_MIN_REVIEW_WORDS", "4"))
@@ -75,3 +74,9 @@ UPLOAD_PRODUCT_AREAS = [
     "account_security",
     "other",
 ]
+
+# Web API (api/). Limits are per client IP per day, plus a global daily cap, all in memory.
+ASK_DAILY_LIMIT = int(os.getenv("SIFT_ASK_DAILY_LIMIT", "60"))  # across all visitors; 0 = no cap
+UPLOAD_CLIENT_DAILY_LIMIT = int(os.getenv("SIFT_UPLOAD_CLIENT_DAILY_LIMIT", "1"))
+UPLOAD_JOBS_KEPT = int(os.getenv("SIFT_UPLOAD_JOBS_KEPT", "20"))  # finished uploads held in memory
+WEB_DIST_DIR = ROOT_DIR / "web" / "dist"  # built front end, served by the API in production

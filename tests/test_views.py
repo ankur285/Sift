@@ -39,7 +39,9 @@ def test_overview_ranks_themes_and_skips_empty_ones():
     assert perf["avg_rating"] == 1.5  # missing rating ignored
     assert data["kpis"] == {"reviews": 3, "units": 4, "themes": 2, "date_range": "01–05 Nov 2026", "pct_negative": 50}
     assert data["categories"] == ["App"]
-    assert perf["change_pct"] is None  # all data falls in the latest 4 weeks: no baseline
+    # 5 days of data: the window is 2 days; 1 mention on 05 Nov vs 1 on 03 Nov -> no change
+    assert data["change_window_days"] == 2
+    assert perf["change_pct"] == 0
 
 
 @pytest.mark.parametrize(
@@ -109,3 +111,14 @@ def test_signals_left_out_when_nothing_qualifies():
 def test_signals_show_each_theme_once():
     rows = [row(1, 500, 450, 20, change=50)]  # biggest, most negative and rising all at once
     assert [s["kind"] for s in signals(rows, total_units=500)] == ["biggest"]
+
+
+def test_change_window_is_four_weeks_for_long_ranges_and_half_the_range_for_short_ones():
+    from sift.views import change_window_days
+
+    long = pd.Series(pd.to_datetime(["2026-05-01", "2026-11-30"]))
+    short = pd.Series(pd.to_datetime(["2026-11-27", "2026-12-06"]))  # 10 days
+    one_day = pd.Series(pd.to_datetime(["2026-12-06", "2026-12-06"]))
+    assert change_window_days(long) == 28
+    assert change_window_days(short) == 5
+    assert change_window_days(one_day) == 1

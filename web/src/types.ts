@@ -1,4 +1,4 @@
-// Shapes produced by sift/views.py (fixtures now, the API later).
+// Shapes served by the API (api/main.py), built in sift/views.py.
 
 export type Sentiment = "negative" | "neutral" | "positive";
 export type SentimentCounts = Record<Sentiment, number>;
@@ -20,7 +20,7 @@ export interface ThemeRow {
   pct_negative: number;
   avg_rating: number | null;
   sentiment: SentimentCounts;
-  change_pct: number | null; // last 4 weeks vs the 4 before
+  change_pct: number | null; // last change_window_days vs the same span before
 }
 
 export type SignalKind = "biggest" | "most_negative" | "rising" | "top_praise";
@@ -30,6 +30,22 @@ export interface Overview {
   themes: ThemeRow[];
   signals: { kind: SignalKind; theme_id: number }[];
   categories: string[]; // volume order; fixes each category's color
+  change_window_days: number;
+}
+
+/** One example app on the picker. */
+export interface AppCard {
+  slug: string;
+  name: string;
+  category: string;
+  kpis: Kpis;
+  top_complaint: string | null;
+}
+
+export interface AppOverview extends Overview {
+  slug: string;
+  name: string;
+  category: string;
 }
 
 export interface Quote {
@@ -63,4 +79,19 @@ export interface AskResult {
   question: string;
   answer: string;
   citations: Citation[];
+  left: number | null; // questions left today; null = unlimited
+}
+
+export interface UploadResult {
+  overview: Overview;
+  themes: Record<string, ThemeDetail>;
+}
+
+export interface UploadJob {
+  id: string;
+  status: "running" | "done" | "error";
+  step: string;
+  fraction: number;
+  error: string | null;
+  result: UploadResult | null;
 }

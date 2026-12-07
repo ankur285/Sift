@@ -1,0 +1,92 @@
+[
+  {
+    "theme_id": 0,
+    "name": "Fast, convenient delivery praise",
+    "description": "Customers praise quick, late-night, and well-packed deliveries, easy-to-use service, and good first-order discounts.",
+    "parent": "Delivery & Order Fulfillment"
+  },
+  {
+    "theme_id": 1,
+    "name": "Late and delayed deliveries",
+    "description": "Customers complain that orders arrive well past promised times, sometimes over an hour for short distances, blaming order pooling and pickup delays.",
+    "parent": "Delivery & Order Fulfillment"
+  },
+  {
+    "theme_id": 2,
+    "name": "Gold membership and discount inconsistencies",
+    "description": "Users report mixed experiences with discounts, citing Gold benefits not applied, higher renewal prices, shrinking coupons, and inflated menu prices, though some value the deals.",
+    "parent": "Pricing, Offers & Payments"
+  },
+  {
+    "theme_id": 3,
+    "name": "Bot-only support, no human agent",
+    "description": "Customers are frustrated that support is chatbot-driven, hard to escalate to a human, and closes chats without resolving issues.",
+    "parent": "Customer Support & Refunds"
+  },
+  {
+    "theme_id": 4,
+    "name": "Wrong or missing items in orders",
+    "description": "Customers receive wrong, incomplete, or empty orders and items that don't match listing images, sometimes with only partial compensation.",
+    "parent": "Delivery & Order Fulfillment"
+  },
+  {
+    "theme_id": 5,
+    "name": "Poor support and bad overall experience",
+    "description": "Users broadly rate customer care as very poor and unresponsive, saying it is designed to close tickets rather than solve complaints.",
+    "parent": "Customer Support & Refunds"
+  },
+  {
+    "theme_id": 6,
+    "name": "High prices and delivery fees",
+    "description": "Customers complain that menu prices, delivery charges, convenience fees, and packaging charges are too high and rising.",
+    "parent": "Pricing, Offers & Payments"
+  },
+  {
+    "theme_id": 7,
+    "name": "Refunds denied for cancelled orders",
+    "description": "Customers report money deducted without refund for cancelled or undelivered orders, partial refunds, or coupons offered instead of cash.",
+    "parent": "Customer Support & Refunds"
+  },
+  {
+    "theme_id": 8,
+    "name": "Brand distrust and fraud accusations",
+    "description": "Reviewers call the app the worst or fraudulent, warn others against using it, and some prefer Swiggy.",
+    "parent": "Overall Sentiment & Brand Trust"
+  },
+  {
+    "theme_id": 9,
+    "name": "Zomato vs Swiggy loyalty",
+    "description": "Users compare Zomato with Swiggy, with some expressing loyalty and others threatening to switch over COD, Pro value, or support issues.",
+    "parent": "Overall Sentiment & Brand Trust"
+  },
+  {
+    "theme_id": 10,
+    "name": "Stale, contaminated, or poor-quality food",
+    "description": "Customers report stale or inedible food, insects and sand in dishes, poor taste, and hygiene concerns without follow-up.",
+    "parent": "Food Quality"
+  },
+  {
+    "theme_id": 11,
+    "name": "Generic app praise",
+    "description": "Users give brief, non-specific positive feedback saying the app is good, simple, and reliable.",
+    "parent": "Overall Sentiment & Brand Trust"
+  },
+  {
+    "theme_id": 12,
+    "name": "Cash on delivery unavailable",
+    "description": "Users want cash on delivery restored and also report card payment failures and missing promised cashback.",
+    "parent": "Pricing, Offers & Payments"
+  },
+  {
+    "theme_id": 13,
+    "name": "Praise as favourite food app",
+    "description": "Users call it the best or favourite app for ordering food and finding good restaurants.",
+    "parent": "Overall Sentiment & Brand Trust"
+  },
+  {
+    "theme_id": 14,
+    "name": "Tasty, fresh food praise",
+    "description": "Customers praise the taste, freshness, and quality of the food they received.",
+    "parent": "Food Quality"
+  }
+]

@@ -1,0 +1,13 @@
+# Keep the image small and free of secrets and local-only data.
+.env
+.env.*
+.git
+.venv
+**/__pycache__
+.pytest_cache
+web/node_modules
+web/dist
+data/*/raw
+data/*/cache
+docs
+tests

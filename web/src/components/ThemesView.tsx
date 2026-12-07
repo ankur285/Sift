@@ -6,15 +6,16 @@ import { SentimentBar } from "./SentimentBar";
 import { TrendChart } from "./TrendChart";
 
 /** Ranked theme list on the left, sticky detail panel for the selected theme on the right. */
-export function ThemesView({ data, detail, subtitle, selected, onSelect }: {
+export function ThemesView({ data, detail, detailError, subtitle, selected, onSelect }: {
   data: Overview;
-  detail: (id: number) => ThemeDetail | undefined;
+  detail: ThemeDetail | undefined; // the selected theme's detail, once loaded
+  detailError?: string | null;
   subtitle: string;
   selected: number | undefined;
   onSelect: (id: number) => void;
 }) {
   const max = Math.max(...data.themes.map((t) => t.mentions));
-  const current = selected === undefined ? undefined : detail(selected);
+  const current = detail && detail.id === selected ? detail : undefined;
   const colorOf = (parent: string) => categoryColor(data.categories, parent);
 
   return (
@@ -32,7 +33,11 @@ export function ThemesView({ data, detail, subtitle, selected, onSelect }: {
           </ul>
         </Card>
         <div className="lg:sticky lg:top-20">
-          {current && <ThemePanel theme={current} color={colorOf(current.parent)} />}
+          {current ? (
+            <ThemePanel theme={current} color={colorOf(current.parent)} />
+          ) : (
+            <Card className="p-5 text-sm text-ink-3">{detailError ?? "Loading theme…"}</Card>
+          )}
         </div>
       </div>
     </Panel>
