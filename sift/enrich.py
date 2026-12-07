@@ -6,6 +6,7 @@ Results are cached per review, so a crashed or interrupted run resumes without r
 
 import re
 import threading
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Literal
@@ -109,12 +110,18 @@ def drop_unverified_quotes(reviews: list[dict], units: list[dict]) -> tuple[list
     return kept, dropped
 
 
+def review_prompt(review: dict) -> str:
+    """Uploaded feedback may have no star rating; leave the attribute out rather than invent one."""
+    rating = f' rating="{review["rating"]}/5"' if review.get("rating") is not None else ""
+    return f"<review{rating}>\n{review['text']}\n</review>"
+
+
 def enrich_review(client: anthropic.Anthropic, review: dict, model: str, schema: dict) -> list[dict]:
     payload = call_json(
         client,
         model=model,
         system=SYSTEM_PROMPT,
-        user=f"<review rating=\"{review['rating']}/5\">\n{review['text']}\n</review>",
+        user=review_prompt(review),
         schema=schema,
         effort="low",  # simple extraction; low effort keeps it fast and cheap
         max_tokens=4000,
@@ -128,11 +135,16 @@ def enrich_all(
     *,
     model: str,
     product_areas: list[str],
-    cache_path: Path,
+    cache_path: Path | None,
     workers: int,
+    on_progress: Callable[[int, int], None] | None = None,
 ) -> list[dict]:
-    """Enrich every review not already in the cache. Returns all units, in review order."""
-    cache = {row["review_id"]: row["units"] for row in read_jsonl(cache_path)}
+    """Enrich every review not already in the cache. Returns all units, in review order.
+
+    cache_path=None keeps everything in memory (visitor uploads must not be written to disk).
+    on_progress(done, total) is called after each review, for a progress bar.
+    """
+    cache = {row["review_id"]: row["units"] for row in read_jsonl(cache_path)} if cache_path else {}
     todo = [r for r in reviews if r["review_id"] not in cache]
     print(f"  {len(cache)} reviews cached, {len(todo)} to enrich")
 
@@ -155,9 +167,13 @@ def enrich_all(
                 failures += 1
                 print(f"  skipped a review: {e}")
                 continue
+            finally:
+                if on_progress:
+                    on_progress(done, len(todo))
             with lock:
                 cache[review["review_id"]] = units
-                append_jsonl(cache_path, {"review_id": review["review_id"], "units": units})
+                if cache_path:
+                    append_jsonl(cache_path, {"review_id": review["review_id"], "units": units})
             if done % 100 == 0:
                 print(f"  enriched {done}/{len(todo)}")
 

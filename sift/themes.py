@@ -16,9 +16,16 @@ You get clusters of customer feedback summaries from app reviews. For each clust
 - description: one sentence on what customers are saying
 - parent: a broader category grouping related themes
 
-Use 4-7 distinct parents across all clusters and reuse the exact same parent string for related themes.
+Use {parents} distinct parents across all clusters and reuse the exact same parent string for related themes.
 Avoid vague names like "General feedback" unless the cluster really is generic praise or complaints.
 Return exactly one entry per cluster_id you were given."""
+
+
+
+def system_prompt(num_clusters: int) -> str:
+    """A few themes need fewer parent categories, or every theme ends up in its own category."""
+    return SYSTEM_PROMPT.format(parents="4-7" if num_clusters > 10 else "2-4")
+
 
 SCHEMA = {
     "type": "object",
@@ -84,7 +91,7 @@ def name_clusters(
     payload = call_json(
         client,
         model=model,
-        system=SYSTEM_PROMPT,
+        system=system_prompt(len(set(labels.tolist()))),
         user=build_cluster_prompt(units, labels, samples_per_cluster),
         schema=SCHEMA,
         effort="high",  # one call that shapes the whole dashboard; worth the extra thinking
