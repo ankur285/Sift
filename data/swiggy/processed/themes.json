@@ -1,0 +1,92 @@
+[
+  {
+    "theme_id": 0,
+    "name": "General dissatisfaction and scam accusations",
+    "description": "Users call the app the worst or useless, often without specifics, and some accuse it of defrauding customers or inflating ratings.",
+    "parent": "Overall Sentiment"
+  },
+  {
+    "theme_id": 1,
+    "name": "Weak offers versus competitors",
+    "description": "Customers say discounts and offers are smaller or harder to redeem than on Zomato, Zepto, or Amazon, with hidden criteria, cluttered ads, and removed sort options.",
+    "parent": "Pricing, Fees & Offers"
+  },
+  {
+    "theme_id": 2,
+    "name": "Orders late or never delivered",
+    "description": "Customers report orders that arrive late as a rule or never arrive, with no accountability or real-time tracking.",
+    "parent": "Delivery Speed & Reliability"
+  },
+  {
+    "theme_id": 3,
+    "name": "High fees, taxes, and prices",
+    "description": "Users complain that delivery charges, platform fees, GST, and menu prices are excessive, keep rising, and exceed other platforms.",
+    "parent": "Pricing, Fees & Offers"
+  },
+  {
+    "theme_id": 4,
+    "name": "Delivery partner unresponsive or unassigned",
+    "description": "Orders sit without an assigned rider, or assigned riders ignore calls, show inaccurate locations, demand extra cash, or mishandle drop-offs.",
+    "parent": "Delivery Speed & Reliability"
+  },
+  {
+    "theme_id": 5,
+    "name": "Praise for fast delivery and service",
+    "description": "Satisfied users praise quick delivery, good riders, food quality, coupons, and overall service.",
+    "parent": "Overall Sentiment"
+  },
+  {
+    "theme_id": 6,
+    "name": "Missing or incomplete order items",
+    "description": "Customers often receive orders with missing items, wrong quantities, or nothing at all despite being charged.",
+    "parent": "Order Accuracy & Food Quality"
+  },
+  {
+    "theme_id": 7,
+    "name": "Support unreachable and unaccountable",
+    "description": "Users say customer support is hard to reach, deflects responsibility, and offers apologies without real solutions.",
+    "parent": "Customer Support"
+  },
+  {
+    "theme_id": 8,
+    "name": "Rude and unprofessional customer care",
+    "description": "Customers describe care agents and delivery staff as rude, dismissive, and unprofessional, including disconnected calls.",
+    "parent": "Customer Support"
+  },
+  {
+    "theme_id": 9,
+    "name": "Delivery time exceeds ETA",
+    "description": "Actual delivery times far exceed the estimate shown at checkout, sometimes by hours.",
+    "parent": "Delivery Speed & Reliability"
+  },
+  {
+    "theme_id": 10,
+    "name": "Cold, spoiled, or unsafe food",
+    "description": "Customers report food arriving cold, spoiled, underweight, unhygienic, or contaminated with foreign objects.",
+    "parent": "Order Accuracy & Food Quality"
+  },
+  {
+    "theme_id": 11,
+    "name": "Refunds and compensation denied",
+    "description": "Users say refunds are refused or partial for undelivered or incomplete orders, with no compensation offered, though a few report a resolution after escalation.",
+    "parent": "Refunds & Cancellations"
+  },
+  {
+    "theme_id": 12,
+    "name": "Order cancellations and cancellation fees",
+    "description": "Orders are frequently cancelled by the platform or restaurant after long waits, and users are charged cancellation fees or not refunded.",
+    "parent": "Refunds & Cancellations"
+  },
+  {
+    "theme_id": 13,
+    "name": "General app praise",
+    "description": "Users broadly praise the app as easy to use, fast, and the best for food delivery, with good options and pricing.",
+    "parent": "Overall Sentiment"
+  },
+  {
+    "theme_id": 14,
+    "name": "Bot-only chat support, no human agent",
+    "description": "Users say chat support is automated, closes chats without resolving issues, and makes reaching a human agent slow or impossible; some also cite login OTP and accessibility problems.",
+    "parent": "Customer Support"
+  }
+]

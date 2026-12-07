@@ -1,0 +1,36 @@
+# Render Blueprint: the static front end and the API as two free services.
+# Dashboards are static files; only Ask and uploads hit the API, which sleeps after 15 idle minutes.
+services:
+  - type: web
+    name: sift-api
+    runtime: python
+    plan: free
+    # Download the embedding model during the build so it survives the free tier's sleep/restart cycle.
+    buildCommand: >-
+      pip install -r requirements-api.txt &&
+      python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5')"
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips '*'
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [api/**, sift/**, data/**, requirements-api.txt, render.yaml]
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false # entered by the owner in the Render dashboard, never in the repo
+      - key: FASTEMBED_CACHE_PATH
+        value: /opt/render/project/src/models
+      - key: SIFT_CORS_ORIGIN_REGEX
+        value: ^https://sift-web(-[a-z0-9]+)?\.onrender\.com$
+
+  - type: web
+    name: sift-web
+    runtime: static
+    buildCommand: cd web && npm ci && npm run build
+    staticPublishPath: web/dist
+    buildFilter:
+      paths: [web/**, render.yaml]
+    envVars:
+      - key: VITE_API_URL # read at build time; the API's public hostname
+        fromService:
+          name: sift-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME

@@ -31,9 +31,11 @@ dist/
 node_modules/
 
 # Local-only data (raw scrape + LLM cache).
-# data/processed/ IS committed on purpose: the deployed Streamlit app reads it.
+# data/<app>/processed/ IS committed on purpose: the deployed site reads it.
 data/raw/
 data/cache/
+data/*/raw/
+data/*/cache/
 *.parquet
 *.sqlite
 *.db
@@ -47,3 +49,4 @@ Thumbs.db
 
 # Claude Code personal settings
 .claude/settings.local.json
+models/

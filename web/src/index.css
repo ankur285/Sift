@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Ink + surfaces (light theme) */
+  --color-ink: #191919;
+  --color-ink-2: #666666;
+  --color-ink-3: #8a8a8a;
+  --color-shell: #e9e9e7; /* page background */
+  --color-panel: #f3f3f1; /* grey panels that hold white cards */
+  --color-plane: #f6f6f4;
+  --color-line: #e4e4e2;
+  --color-axis: #c2c2c2;
+  --color-accent: #1f6fd1; /* links, citations, focus: UI only, never a data mark */
+  /* Data colors, validated with the dataviz palette checker (see DECISIONS.md) */
+  --color-volume: #3a3a3a;
+  --color-neg: #ec4647;
+  --color-neu: #b8b8b8;
+  --color-pos: #257de0;
+}
+
+body {
+  @apply bg-shell text-ink antialiased;
+}

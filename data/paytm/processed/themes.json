@@ -1,0 +1,92 @@
+[
+  {
+    "theme_id": 0,
+    "name": "UPI, wallet and PIN transaction failures",
+    "description": "Users report failed or uncredited UPI Lite and wallet top-ups, PIN setup problems, account blocks after one wrong attempt, wrong-account transfers, and unresolved fraud or refund disputes.",
+    "parent": "Payments & Transactions"
+  },
+  {
+    "theme_id": 1,
+    "name": "Ease of use and speed",
+    "description": "Users praise the app as simple, fast, convenient, and easy to operate, often faster than competitors.",
+    "parent": "Positive Experience"
+  },
+  {
+    "theme_id": 2,
+    "name": "Praise for service quality",
+    "description": "Users give brief thanks and praise for the service, customer care, and offers, often with five-star ratings.",
+    "parent": "Positive Experience"
+  },
+  {
+    "theme_id": 3,
+    "name": "Promised cashback not credited",
+    "description": "Users say advertised or assured cashback is rarely or never credited, or is lower than shown, and some call it misleading, though a few appreciate the rewards.",
+    "parent": "Rewards, Offers & Fees"
+  },
+  {
+    "theme_id": 4,
+    "name": "App not opening or login failures",
+    "description": "Users report the app failing to open, crashing after install, not working on older Android versions, or being unable to log in.",
+    "parent": "App Reliability & Access"
+  },
+  {
+    "theme_id": 5,
+    "name": "Trusted app for secure payments",
+    "description": "Users praise the app as a secure, reliable, and top choice for online payments and banking.",
+    "parent": "Positive Experience"
+  },
+  {
+    "theme_id": 6,
+    "name": "Distrust and scam accusations",
+    "description": "Users call the app a fraud, scam, or the worst app, report hacked accounts, and warn others not to trust it.",
+    "parent": "Trust, Security & Support"
+  },
+  {
+    "theme_id": 7,
+    "name": "Fast, smooth UPI payments",
+    "description": "Users praise UPI payments as quick, safe, and convenient for daily transactions, calling it the best UPI app.",
+    "parent": "Positive Experience"
+  },
+  {
+    "theme_id": 8,
+    "name": "Generic app praise",
+    "description": "Users give non-specific positive remarks that the app is good, nice, or recommended.",
+    "parent": "Positive Experience"
+  },
+  {
+    "theme_id": 9,
+    "name": "Unresolved refunds and unresponsive support",
+    "description": "Users say refunds for cancelled bus tickets and orders are not received, and support tickets go unanswered or get vague responses.",
+    "parent": "Trust, Security & Support"
+  },
+  {
+    "theme_id": 10,
+    "name": "Mixed Paytm brand sentiment",
+    "description": "Users express both loyalty and praise for Paytm features, and complaints about poor UI, malfunctioning accounts, and ignored complaints.",
+    "parent": "App Reliability & Access"
+  },
+  {
+    "theme_id": 11,
+    "name": "Convenience fees, offers and credit settings",
+    "description": "Users object to convenience fees, unattractive or underpaid referral offers, and pushy loan or AutoPay flows, and ask for controls such as logging out of the credit score section and muting the payment sound.",
+    "parent": "Rewards, Offers & Fees"
+  },
+  {
+    "theme_id": 12,
+    "name": "General app satisfaction",
+    "description": "Users express overall happiness and love for the app, often calling it the best or better than competitors.",
+    "parent": "Positive Experience"
+  },
+  {
+    "theme_id": 13,
+    "name": "Quick bill payments and recharges",
+    "description": "Users praise fast, hassle-free money transfers, recharges, bill payments, and ticket bookings.",
+    "parent": "Positive Experience"
+  },
+  {
+    "theme_id": 14,
+    "name": "UX friction and accessibility issues",
+    "description": "Users complain about slow login, unnecessary QR scan animations, compact layouts that are hard for seniors to use, inaccurate AI help, and unnecessary verification steps, and request design changes.",
+    "parent": "UX & Usability"
+  }
+]

@@ -5,7 +5,6 @@ from collections import defaultdict
 
 import anthropic
 import numpy as np
-from sklearn.cluster import KMeans
 
 from sift.llm import LLMError, call_json
 
@@ -52,6 +51,9 @@ SCHEMA = {
 
 def cluster_units(embeddings: np.ndarray, num_clusters: int) -> np.ndarray:
     """K-means: predictable and easy to explain. Fixed seed so reruns give the same themes."""
+    # Imported here: scikit-learn costs ~80 MB of memory, and the web API only needs it for uploads.
+    from sklearn.cluster import KMeans
+
     k = min(num_clusters, len(embeddings))
     return KMeans(n_clusters=k, n_init=10, random_state=42).fit_predict(embeddings)
 

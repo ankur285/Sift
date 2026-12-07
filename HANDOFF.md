@@ -6,10 +6,11 @@ _Last updated: 2026-12-07._
 
 ## What it is
 
-Sift turns public Google Play reviews of **CRED** (an Indian fintech app) into ranked, cited product themes. It's a portfolio project for a product consultant moving into PM, so the goal is a working demo they can explain in interviews, not clever code. Keep the MVP thin.
+Sift turns public Google Play reviews into ranked, cited product themes. Examples: CRED, Paytm, Google Pay (fintech), Zomato, Swiggy (food delivery); the app list is in `sift/apps.py`. It's a portfolio project for a product consultant moving into PM, so the goal is a working demo they can explain in interviews, not clever code. Keep the MVP thin.
 
 - Repo: https://github.com/ankur285/Sift (public)
-- Live app: https://siftt-ai.streamlit.app/ (Streamlit Community Cloud, deploys from `main`)
+- Live app: https://siftt-ai.streamlit.app/ (Streamlit Community Cloud, deploys from `main`, CRED only)
+- New web app (branch `feat/web-redesign`): https://sift-web-1cqw.onrender.com/ (static site) + https://sift-api-a9r1.onrender.com (API, Ask and uploads only). Both free on Render, created from `render.yaml` via the public repo URL, so there's **no auto-deploy**: after pushing, use Manual Deploy on each changed service (or Manual sync on the Blueprint).
 
 ## Stack
 
@@ -23,10 +24,12 @@ Sift turns public Google Play reviews of **CRED** (an Indian fintech app) into r
 
 Offline pipeline (run once, outputs committed) → static dashboard + one live LLM feature.
 
-1. `fetch`: scrape reviews → `data/raw/reviews.jsonl` (gitignored)
-2. `enrich`: Claude splits each review into single-issue units and tags them. Cached per review in `data/cache/` (gitignored) → `data/processed/units.json`
-3. `themes`: embed + k-means + Claude names clusters → `data/processed/themes.json`, `embeddings.npy`
-4. `app.py`: reads `data/processed/`; the **Ask** tab retrieves units and calls Claude live with enforced citations
+All steps take `--app <slug>` (default `cred`); each app has its own `data/<slug>/` folder.
+
+1. `fetch`: scrape reviews → `data/<slug>/raw/reviews.jsonl` (gitignored)
+2. `enrich`: Claude splits each review into single-issue units and tags them. Cached per review in `data/<slug>/cache/` (gitignored) → `data/<slug>/processed/units.json`
+3. `themes`: embed + k-means + Claude names clusters → `data/<slug>/processed/themes.json`, `embeddings.npy`
+4. `api/main.py` serves overviews, theme details, Ask and uploads (`sift/views.py` shapes the data); `web/` is the React front end. `app.py` (Streamlit) still reads CRED's data.
 
 Code map: `sift/fetch.py`, `enrich.py`, `embed.py`, `themes.py`, `ask.py`, `llm.py` (single Claude helper), `config.py` (all settings/env vars), `pipeline.py` (CLI), `io.py`.
 
@@ -38,16 +41,17 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env             # locally; in the cloud set env vars instead
 
-pytest                           # 59 tests, no API calls, no key needed
+pytest                           # 80 tests, no API calls, no key needed
+uvicorn api.main:app --reload --port 8000   # API; then in web/: npm run dev
 streamlit run app.py             # dashboard works without a key; Ask needs ANTHROPIC_API_KEY
 
 # Pipeline (costs money, needs network to Play Store + Anthropic):
-python -m sift.pipeline all --limit 50   # trial
-python -m sift.pipeline all              # full run, ~$2-3
+python -m sift.pipeline all --app paytm --limit 50   # trial
+python -m sift.pipeline all --app paytm              # full run, ~$1-1.50 for 1,500 reviews
 ```
 
 Cloud-session notes:
-- `data/raw/` and `data/cache/` are **not in the repo**. Re-running `enrich` from scratch means a fresh `fetch` plus a paid enrich run. Don't do a full paid run without asking the user first.
+- `data/<slug>/raw/` and `data/<slug>/cache/` are **not in the repo**. Re-running `enrich` from scratch means a fresh `fetch` plus a paid enrich run. Don't do a full paid run without asking the user first.
 - First use of embeddings downloads the fastembed model from Hugging Face (needs network).
 - Streamlit Cloud pushes its own commits (e.g. `.devcontainer/`). Run `git pull --rebase` before pushing.
 
@@ -63,7 +67,10 @@ Cloud-session notes:
 
 ## In progress
 
-Nothing half-done. The working tree was clean at handoff.
+Web redesign on branch `feat/web-redesign` (not merged, not pushed):
+- Done: React front end (design approved), FastAPI backend, 5 example apps, deployed on Render and verified live (dashboards, a real Ask, a real upload within the 512 MB free memory).
+- Next: owner review of the live site, new screenshots, merge to `main`, switch the README link from Streamlit.
+- After changing data: `python -m scripts.export_static` to refresh `web/public/data/`.
 
 ## Next tasks (priority order)
 
@@ -84,10 +91,10 @@ Required:
 - `ANTHROPIC_API_KEY`: pipeline steps `enrich`/`themes` and the Ask tab. On Streamlit Cloud it must be a top-level secret, because the app reads it with `os.getenv`.
 
 Optional (defaults in `sift/config.py`):
-- `SIFT_APP_ID`, `SIFT_APP_NAME`
-- `SIFT_REVIEW_COUNT`, `SIFT_REVIEW_LANG`, `SIFT_REVIEW_COUNTRY`, `SIFT_MIN_REVIEW_WORDS`
+- `SIFT_APP_NAME` (Streamlit only)
+- `SIFT_REVIEW_LANG`, `SIFT_REVIEW_COUNTRY`, `SIFT_MIN_REVIEW_WORDS`
 - `SIFT_ENRICH_MODEL`, `SIFT_THEME_MODEL`, `SIFT_ASK_MODEL`, `SIFT_EMBED_MODEL`
-- `SIFT_ENRICH_WORKERS`, `SIFT_NUM_CLUSTERS`, `SIFT_SAMPLES_PER_CLUSTER`, `SIFT_ASK_TOP_K`, `SIFT_ASK_SESSION_LIMIT`
+- `SIFT_ENRICH_WORKERS`, `SIFT_NUM_CLUSTERS`, `SIFT_SAMPLES_PER_CLUSTER`, `SIFT_ASK_TOP_K`, `SIFT_ASK_SESSION_LIMIT`, `SIFT_ASK_DAILY_LIMIT`, `SIFT_UPLOAD_CLIENT_DAILY_LIMIT`
 
 ## Working agreements (from the owner)
 
