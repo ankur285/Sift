@@ -6,11 +6,13 @@ Sift turns messy app reviews into ranked, cited product themes. The demo analyze
 
 _Ask and uploads run on a free server that sleeps when idle, so the first question after a quiet spell can take about a minute. The original Streamlit version (CRED only) is still at https://siftt-ai.streamlit.app/._
 
-![Themes dashboard](docs/dashboard.jpg)
+![Example dashboard: Zomato KPIs, categories and signals](docs/dashboard.jpg)
+
+![Themes ranked by volume, with trend and quotes](docs/themes.jpg)
 
 ![Ask with citations](docs/ask.jpg)
 
-![Try your data: themes from an uploaded CSV](docs/upload.jpg)
+![Try your own data: CSV upload](docs/upload.jpg)
 
 ## What it does
 
