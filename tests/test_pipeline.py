@@ -7,7 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from sift.ask import NO_ANSWER, needs_new_answer, questions_left, resolve_citations, retrieve
-from sift.enrich import build_schema, to_units
+from sift.enrich import build_schema, drop_unverified_quotes, is_verbatim, to_units
 from sift.fetch import normalize_review
 from sift.llm import LLMError
 from sift.themes import build_cluster_prompt, cluster_units, validate_themes
@@ -69,6 +69,43 @@ def test_to_units_rejects_bad_type():
 def test_schema_constrains_product_area():
     schema = build_schema(["payments", "other"])
     assert schema["properties"]["units"]["items"]["properties"]["product_area"]["enum"] == ["payments", "other"]
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "money was debited",  # exact substring
+        "PAYMENT FAILED",  # case differs
+        "failed  but\nmoney",  # whitespace differs
+    ],
+)
+def test_is_verbatim_accepts_quotes_from_the_review(quote):
+    assert is_verbatim(quote, "Payment failed but money was debited")
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "payment failed money debited",  # stitched fragments
+        "Payment failed but money was debited twice",  # words added
+        "",  # empty quote would match anything
+        "   ",
+    ],
+)
+def test_is_verbatim_rejects_quotes_not_in_the_review(quote):
+    assert not is_verbatim(quote, "Payment failed but money was debited")
+
+
+def test_drop_unverified_quotes_keeps_good_units_and_reports_bad_ones():
+    reviews = [{"review_id": "r1", "text": "Payment failed. Support never replied."}]
+    units = [
+        {"review_id": "r1", "quote": "Payment failed."},
+        {"review_id": "r1", "quote": "Payment failed, support never replied"},  # stitched
+        {"review_id": "r2", "quote": "anything"},  # source review missing
+    ]
+    kept, dropped = drop_unverified_quotes(reviews, units)
+    assert kept == [units[0]]
+    assert dropped == units[1:]
 
 
 # --- themes ---

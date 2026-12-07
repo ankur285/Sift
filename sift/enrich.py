@@ -4,6 +4,7 @@ One LLM call per review does both splitting and tagging (cheaper and simpler tha
 Results are cached per review, so a crashed or interrupted run resumes without re-paying.
 """
 
+import re
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -84,6 +85,30 @@ def to_units(review: dict, payload: dict) -> list[dict]:
     ]
 
 
+def normalize_text(text: str) -> str:
+    """Lowercase and collapse runs of whitespace, so line breaks and spacing don't break a match."""
+    return re.sub(r"\s+", " ", text).strip().casefold()
+
+
+def is_verbatim(quote: str, review_text: str) -> bool:
+    """True if the quote appears word-for-word in the review (ignoring case and whitespace)."""
+    quote = normalize_text(quote)
+    return bool(quote) and quote in normalize_text(review_text)
+
+
+def drop_unverified_quotes(reviews: list[dict], units: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Split units into (kept, dropped) by whether the quote is verbatim from its source review.
+
+    The model sometimes stitches fragments into a "quote" that the customer never wrote.
+    Showing that as a customer's words would break trust, so those units are dropped.
+    """
+    text_by_review = {r["review_id"]: r["text"] for r in reviews}
+    kept, dropped = [], []
+    for u in units:
+        (kept if is_verbatim(u["quote"], text_by_review.get(u["review_id"], "")) else dropped).append(u)
+    return kept, dropped
+
+
 def enrich_review(client: anthropic.Anthropic, review: dict, model: str, schema: dict) -> list[dict]:
     payload = call_json(
         client,
@@ -138,4 +163,9 @@ def enrich_all(
 
     if failures:
         print(f"  {failures} reviews failed; re-run the step to retry them (cached ones are skipped)")
-    return [u for r in reviews for u in cache.get(r["review_id"], [])]
+    # Checked on every run, cached units included, so older runs get cleaned up without new API calls.
+    units = [u for r in reviews for u in cache.get(r["review_id"], [])]
+    kept, dropped = drop_unverified_quotes(reviews, units)
+    if dropped:
+        print(f"  dropped {len(dropped)} of {len(units)} units whose quote isn't verbatim from the review")
+    return kept
