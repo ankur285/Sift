@@ -2,7 +2,9 @@
 
 Sift turns messy app reviews into ranked, cited product themes. The demo analyzes public Google Play reviews of five Indian consumer apps: **CRED**, **Paytm** and **Google Pay** (fintech), and **Zomato** and **Swiggy** (food delivery).
 
-**Live demo:** https://sift-web-1cqw.onrender.com/ (new web app, being verified) · https://siftt-ai.streamlit.app/ (original Streamlit version, CRED only)
+**Live demo:** https://sift-web-1cqw.onrender.com/
+
+_Ask and uploads run on a free server that sleeps when idle, so the first question after a quiet spell can take about a minute. The original Streamlit version (CRED only) is still at https://siftt-ai.streamlit.app/._
 
 ![Themes dashboard](docs/dashboard.jpg)
 
