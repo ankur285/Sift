@@ -1,0 +1,3 @@
+[server]
+# MB. Matches SIFT_UPLOAD_MAX_BYTES (2 MB) so the uploader shows the real limit.
+maxUploadSize = 2

@@ -17,6 +17,7 @@ ENRICH_CACHE_PATH = DATA_DIR / "cache" / "enriched.jsonl"
 UNITS_PATH = DATA_DIR / "processed" / "units.json"
 THEMES_PATH = DATA_DIR / "processed" / "themes.json"
 EMBEDDINGS_PATH = DATA_DIR / "processed" / "embeddings.npy"
+SAMPLE_CSV_PATH = DATA_DIR / "sample_feedback.csv"  # made-up feedback offered on the "Try your data" tab
 
 # Source: public Google Play reviews.
 APP_ID = os.getenv("SIFT_APP_ID", "com.dreamplug.androidapp")  # CRED
@@ -52,5 +53,25 @@ PRODUCT_AREAS = [
     "ui_ux",
     "customer_support",
     "security_fraud",
+    "other",
+]
+
+# "Try your data": visitors upload a CSV and the pipeline runs on it live, on the owner's API key.
+UPLOAD_MAX_ROWS = int(os.getenv("SIFT_UPLOAD_MAX_ROWS", "200"))  # ~$0.20-0.30 per full upload
+UPLOAD_MIN_ROWS = int(os.getenv("SIFT_UPLOAD_MIN_ROWS", "10"))  # fewer can't form meaningful themes
+UPLOAD_MAX_BYTES = int(os.getenv("SIFT_UPLOAD_MAX_BYTES", str(2 * 1024 * 1024)))
+UPLOAD_DAILY_LIMIT = int(os.getenv("SIFT_UPLOAD_DAILY_LIMIT", "10"))  # across all visitors; 0 = no cap
+UPLOAD_UNITS_PER_THEME = int(os.getenv("SIFT_UPLOAD_UNITS_PER_THEME", "25"))
+UPLOAD_MIN_THEMES = int(os.getenv("SIFT_UPLOAD_MIN_THEMES", "4"))
+UPLOAD_MAX_THEMES = int(os.getenv("SIFT_UPLOAD_MAX_THEMES", "10"))
+# Generic areas for any product (the PRODUCT_AREAS above are tuned for fintech).
+UPLOAD_PRODUCT_AREAS = [
+    "pricing_billing",
+    "performance_reliability",
+    "ui_ux",
+    "features",
+    "onboarding",
+    "customer_support",
+    "account_security",
     "other",
 ]

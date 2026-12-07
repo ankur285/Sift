@@ -4,6 +4,7 @@ Run: streamlit run app.py
 """
 
 import os
+from datetime import date
 
 import anthropic
 import numpy as np
@@ -15,6 +16,7 @@ from sift.ask import answer_question, needs_new_answer, questions_left, retrieve
 from sift.embed import embed_query
 from sift.io import data_version, read_json
 from sift.llm import LLMError, get_client
+from sift.upload import DailyQuota, UploadError, parse_feedback_csv, run_upload_pipeline
 
 st.set_page_config(page_title="Sift", page_icon="🔎", layout="wide")
 
@@ -50,12 +52,17 @@ def trend(units: pd.DataFrame) -> pd.Series:
     return units.set_index("date").resample(freq)["unit_id"].count()
 
 
+def stars(rating) -> str:
+    """Uploaded feedback may have no rating."""
+    return "no rating" if rating is None or pd.isna(rating) else "★" * int(rating)
+
+
 def render_quotes(units: pd.DataFrame, limit: int = 15) -> None:
     for _, u in units.sort_values("date", ascending=False).head(limit).iterrows():
-        st.markdown(f"> {u['quote']}  \n`{u['date']:%d %b %Y}` · {'★' * int(u['rating'])} · {u['type']}")
+        st.markdown(f"> {u['quote']}  \n`{u['date']:%d %b %Y}` · {stars(u['rating'])} · {u['type']}")
 
 
-def themes_tab(units: pd.DataFrame, themes: pd.DataFrame) -> None:
+def themes_tab(units: pd.DataFrame, themes: pd.DataFrame, key: str = "main") -> None:
     table = theme_table(units, themes)
     if table.empty:
         st.info("No feedback matches these filters.")
@@ -78,7 +85,7 @@ def themes_tab(units: pd.DataFrame, themes: pd.DataFrame) -> None:
 
     st.subheader("Drill down")
     options = dict(zip(table["name"], table["theme_id"]))
-    selected = st.selectbox("Theme", list(options))
+    selected = st.selectbox("Theme", list(options), key=f"theme_{key}")
     theme = themes.set_index("theme_id").loc[options[selected]]
     theme_units = units[units["theme_id"] == options[selected]]
 
@@ -94,7 +101,13 @@ def themes_tab(units: pd.DataFrame, themes: pd.DataFrame) -> None:
     render_quotes(theme_units)
 
 
-def ask_tab(units: pd.DataFrame, embeddings: np.ndarray) -> None:
+def ask_tab(
+    units: pd.DataFrame,
+    embeddings: np.ndarray,
+    key: str = "main",
+    placeholder: str = "Why are people unhappy with bill payments?",
+) -> None:
+    """Cited Q&A over one dataset. The question cap is shared across datasets; the last answer is per dataset."""
     st.subheader("Ask the feedback")
     st.caption("Answers come only from the reviews, with citations. No citation, no answer.")
     if not os.getenv("ANTHROPIC_API_KEY"):
@@ -104,7 +117,8 @@ def ask_tab(units: pd.DataFrame, embeddings: np.ndarray) -> None:
     # Per-session cap: the public demo spends the owner's API credits.
     state = st.session_state
     state.setdefault("ask_count", 0)
-    state.setdefault("ask_last", None)  # {"question", "result", "error"}: reruns reuse it instead of re-calling Claude
+    last_key = f"ask_last_{key}"  # {"question", "result", "error"}: reruns reuse it instead of re-calling Claude
+    state.setdefault(last_key, None)
     limit = config.ASK_SESSION_LIMIT
     left = questions_left(state.ask_count, limit)
     if left == 0:
@@ -115,21 +129,19 @@ def ask_tab(units: pd.DataFrame, embeddings: np.ndarray) -> None:
     elif left is not None:
         st.caption(f"{left} of {limit} questions left this session.")
 
-    question = st.text_input(
-        "Question", placeholder="Why are people unhappy with bill payments?", disabled=left == 0
-    ).strip()
-    last = state.ask_last
+    question = st.text_input("Question", placeholder=placeholder, disabled=left == 0, key=f"question_{key}").strip()
+    last = state[last_key]
     if needs_new_answer(question, last and last["question"], left):
         state.ask_count += 1  # count before calling: a failed call may still be billed
-        state.ask_last = {"question": question, "result": None, "error": None}
+        state[last_key] = {"question": question, "result": None, "error": None}
         records = units.assign(date=units["date"].dt.date.astype(str)).to_dict("records")
         with st.spinner("Searching reviews..."):
             query_vector = embed_query(question, config.EMBED_MODEL)
             excerpts = retrieve(query_vector, embeddings, records, config.ASK_TOP_K)
             try:
-                state.ask_last["result"] = answer_question(get_client(), question, excerpts, model=config.ASK_MODEL)
+                state[last_key]["result"] = answer_question(get_client(), question, excerpts, model=config.ASK_MODEL)
             except (LLMError, anthropic.APIError) as e:
-                state.ask_last["error"] = str(e)
+                state[last_key]["error"] = str(e)
         st.rerun()  # redraw so the "questions left" counter is current
 
     # Show the stored answer for the question in the box (or the final one once the cap is hit).
@@ -146,7 +158,108 @@ def render_answer(result: dict) -> None:
     if result["citations"]:
         with st.expander(f"Sources ({len(result['citations'])})", expanded=True):
             for n, u in result["citations"]:
-                st.markdown(f"**[{n}]** \"{u['quote']}\"  \n`{u['date']}` · {'★' * int(u['rating'])}")
+                st.markdown(f"**[{n}]** \"{u['quote']}\"  \n`{u['date']}` · {stars(u['rating'])}")
+
+
+def render_kpis(units: pd.DataFrame, themes: pd.DataFrame, rows_label: str) -> None:
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric(rows_label, units["review_id"].nunique())
+    c2.metric("Feedback units", len(units))
+    c3.metric("Themes", len(themes))
+    c4.metric("Date range", f"{units['date'].min():%d %b} – {units['date'].max():%d %b %Y}")
+
+
+@st.cache_resource
+def upload_quota() -> DailyQuota:
+    """One quota shared by every visitor of this server process."""
+    return DailyQuota(config.UPLOAD_DAILY_LIMIT)
+
+
+def show_upload_result(result: dict) -> None:
+    for note in result["notes"]:
+        st.caption(note)
+    units, themes = result["units"], result["themes"]
+    render_kpis(units, themes, "Rows analyzed")
+    sub_themes, sub_ask = st.tabs(["Your themes", "Ask your data"])
+    with sub_themes:
+        themes_tab(units, themes, key="upload")
+    with sub_ask:
+        ask_tab(units, result["embeddings"], key="upload", placeholder="What do people complain about most?")
+
+
+def upload_tab() -> None:
+    st.subheader("Try Sift on your own feedback")
+    state = st.session_state
+    if state.get("upload_result"):
+        show_upload_result(state.upload_result)
+        return
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        st.warning("Set ANTHROPIC_API_KEY to enable uploads.")
+        return
+
+    st.markdown(
+        f"Upload a CSV with a **`text`** column (one piece of feedback per row). "
+        f"Optional: **`date`** and **`rating`** (1-5). The first {config.UPLOAD_MAX_ROWS} rows are analyzed, "
+        "which takes 1-2 minutes. One upload per visit."
+    )
+    if config.SAMPLE_CSV_PATH.exists():
+        st.download_button(
+            "No CSV handy? Download a sample", config.SAMPLE_CSV_PATH.read_bytes(), "sample_feedback.csv", "text/csv"
+        )
+    st.warning(
+        "Rows are sent to Anthropic's API for analysis and kept only in this browser session. "
+        "Don't upload real customer data or anything confidential."
+    )
+    if state.get("upload_error"):
+        st.error(f"Your upload didn't finish: {state.upload_error}")
+    if state.get("upload_used"):
+        st.info("You've used this visit's upload. Thanks for trying Sift!")
+        return
+    quota, today = upload_quota(), date.today()
+    if quota.remaining(today) == 0:
+        st.info("Today's demo uploads are used up. Please come back tomorrow, or explore the CRED tabs.")
+        return
+
+    file = st.file_uploader("Feedback CSV", type=["csv"])
+    if file is None:
+        return
+    try:  # parsing is free, so a bad file doesn't use up the upload
+        reviews, notes = parse_feedback_csv(
+            file.getvalue(),
+            max_rows=config.UPLOAD_MAX_ROWS,
+            min_rows=config.UPLOAD_MIN_ROWS,
+            max_bytes=config.UPLOAD_MAX_BYTES,
+            min_words=config.MIN_REVIEW_WORDS,
+        )
+    except UploadError as e:
+        st.error(str(e))
+        return
+    for note in notes:
+        st.caption(note)
+    if not st.button(f"Find themes in {len(reviews)} rows", type="primary"):
+        return
+    if not quota.try_take(today):
+        st.info("Today's demo uploads were just used up. Please come back tomorrow.")
+        return
+
+    state.upload_used = True  # counted before calling Claude: a failed run may still be billed
+    progress = st.progress(0.0, text="Starting...")
+    try:
+        units, themes, embeddings = run_upload_pipeline(
+            get_client(), reviews, on_progress=lambda step, fraction: progress.progress(fraction, text=step)
+        )
+    except UploadError as e:
+        state.upload_error = str(e)
+        st.rerun()
+    units_df = pd.DataFrame(units)
+    units_df["date"] = pd.to_datetime(units_df["date"])
+    state.upload_result = {
+        "units": units_df,
+        "themes": pd.DataFrame(themes),
+        "embeddings": embeddings,
+        "notes": notes,
+    }
+    st.rerun()
 
 
 def main() -> None:
@@ -161,6 +274,7 @@ def main() -> None:
 
     with st.sidebar:
         st.header("Filters")
+        st.caption(f"Apply to the {config.APP_NAME} tabs.")
         types = st.multiselect("Feedback type", sorted(units["type"].unique()), default=sorted(units["type"].unique()))
         sentiments = st.multiselect(
             "Sentiment", sorted(units["sentiment"].unique()), default=sorted(units["sentiment"].unique())
@@ -168,18 +282,16 @@ def main() -> None:
     mask = units["type"].isin(types) & units["sentiment"].isin(sentiments)
     filtered = units[mask]
 
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Reviews analyzed", units["review_id"].nunique())
-    c2.metric("Feedback units", len(units))
-    c3.metric("Themes", len(themes))
-    c4.metric("Date range", f"{units['date'].min():%d %b} – {units['date'].max():%d %b %Y}")
+    render_kpis(units, themes, "Reviews analyzed")
 
-    tab_themes, tab_ask = st.tabs(["Themes", "Ask"])
+    tab_themes, tab_ask, tab_upload = st.tabs(["Themes", "Ask", "Try your data"])
     with tab_themes:
         themes_tab(filtered, themes)
     with tab_ask:
         # Ask searches all feedback, not just the filtered view, so answers aren't silently narrowed.
         ask_tab(units, embeddings)
+    with tab_upload:
+        upload_tab()
 
 
 main()
