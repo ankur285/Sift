@@ -28,8 +28,47 @@ def sentiment_counts(units: pd.DataFrame) -> dict[str, int]:
     return {s: int(counts.get(s, 0)) for s in SENTIMENTS}
 
 
+def recent_change(members: pd.DataFrame, anchor: pd.Timestamp, window_days: int = 28) -> int | None:
+    """% change in mentions: the last `window_days` up to `anchor` vs the window before. None if no baseline."""
+    window = pd.Timedelta(days=window_days)
+    recent = members[members["date"] > anchor - window]
+    prior = members[(members["date"] <= anchor - window) & (members["date"] > anchor - 2 * window)]
+    if prior.empty:
+        return None
+    return round(100 * (len(recent) - len(prior)) / len(prior))
+
+
+def signals(rows: list[dict], total_units: int) -> list[dict]:
+    """The headline cards: biggest complaint, most negative, rising complaint, top praise.
+
+    Small themes are ignored (under 3% of all units), so one angry review can't top a list.
+    A signal is left out when nothing qualifies (e.g. no theme is rising).
+    """
+    floor = max(3, round(0.03 * total_units))
+    eligible = [r for r in rows if r["mentions"] >= floor]
+
+    def positive_share(r: dict) -> float:
+        return r["sentiment"]["positive"] / r["mentions"]
+
+    picks = [
+        ("biggest", max((r for r in eligible if r["pct_negative"] >= 50), key=lambda r: r["mentions"], default=None)),
+        ("most_negative", max(eligible, key=lambda r: (r["pct_negative"], r["mentions"]), default=None)),
+        # Rising *complaints*: a growing negative theme is what a product team needs to catch early.
+        ("rising", max((r for r in eligible if r["pct_negative"] >= 50 and (r["change_pct"] or 0) > 0),
+                       key=lambda r: r["change_pct"], default=None)),
+        ("top_praise", max((r for r in eligible if positive_share(r) >= 0.5), key=lambda r: r["mentions"], default=None)),
+    ]
+    result, seen = [], set()
+    for kind, r in picks:
+        if r is not None and r["id"] not in seen:  # one card per theme
+            result.append({"kind": kind, "theme_id": r["id"]})
+            seen.add(r["id"])
+    return result
+
+
 def overview(units: pd.DataFrame, themes: pd.DataFrame) -> dict:
-    """KPIs plus one row per theme, ranked by volume."""
+    """KPIs, one row per theme (ranked by volume), headline signals and categories by volume."""
+    anchor = units["date"].max()
     rows = []
     for _, theme in themes.iterrows():
         members = units[units["theme_id"] == theme["theme_id"]]
@@ -46,9 +85,13 @@ def overview(units: pd.DataFrame, themes: pd.DataFrame) -> dict:
                 "pct_negative": round(100 * counts["negative"] / len(members)),
                 "avg_rating": _rating(members["rating"].mean()),
                 "sentiment": counts,
+                "change_pct": recent_change(members, anchor),
             }
         )
     rows.sort(key=lambda r: r["mentions"], reverse=True)
+    volume_by_parent: dict[str, int] = {}
+    for r in rows:
+        volume_by_parent[r["parent"]] = volume_by_parent.get(r["parent"], 0) + r["mentions"]
     return {
         "kpis": {
             "reviews": int(units["review_id"].nunique()),
@@ -58,6 +101,9 @@ def overview(units: pd.DataFrame, themes: pd.DataFrame) -> dict:
             "pct_negative": round(100 * (units["sentiment"] == "negative").mean()),
         },
         "themes": rows,
+        "signals": signals(rows, len(units)),
+        # Fixed order (largest first) so each category keeps the same color across views.
+        "categories": sorted(volume_by_parent, key=volume_by_parent.get, reverse=True),
     }
 
 
