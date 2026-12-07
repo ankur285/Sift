@@ -25,7 +25,7 @@ export function AskView({ result, questionsLeft, limit }: {
 
   return (
     <section className="mx-auto max-w-3xl">
-      <SectionTitle title="Ask the reviews"
+      <SectionTitle title="Ask the reviews" icon="chat" color="#1f6fd1"
         subtitle="Answers come only from customer reviews, with numbered citations. No citation, no answer." />
       <Card className="p-2">
         <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
@@ -38,7 +38,7 @@ export function AskView({ result, questionsLeft, limit }: {
       <div className="mt-2 flex flex-wrap items-center gap-2">
         {SUGGESTIONS.map((s) => (
           <button key={s} onClick={() => setQuestion(s)}
-            className="rounded-full border border-line bg-white px-3 py-1 text-xs text-ink-2 hover:border-axis hover:text-ink">
+            className="rounded-full bg-white px-3 py-1.5 text-xs text-ink-2 shadow-sm hover:text-ink hover:shadow">
             {s}
           </button>
         ))}
@@ -48,7 +48,7 @@ export function AskView({ result, questionsLeft, limit }: {
       {result && (
         <div className="mt-6 grid gap-4">
           <Card className="p-5">
-            <div className="text-xs font-medium uppercase tracking-wide text-ink-3">Answer</div>
+            <div className="flex items-center justify-between"><span className="text-xs font-medium uppercase tracking-wide text-ink-3">Answer</span><span className="rounded-full bg-[#00b894]/15 px-2 py-0.5 text-[11px] font-medium text-[#00785f]">Every claim cited</span></div>
             <div className="mt-2 space-y-3 text-[15px] leading-relaxed">
               {result.answer.split(/\n\s*\n/).map((para, i) => (
                 <p key={i}><CitedText text={para} onCite={cite} focused={focused} /></p>

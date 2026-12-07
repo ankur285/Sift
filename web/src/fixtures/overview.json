@@ -19,7 +19,8 @@
     "negative": 446,
     "neutral": 30,
     "positive": 21
-   }
+   },
+   "change_pct": -9
   },
   {
    "id": 4,
@@ -33,7 +34,8 @@
     "negative": 442,
     "neutral": 13,
     "positive": 12
-   }
+   },
+   "change_pct": -42
   },
   {
    "id": 11,
@@ -47,7 +49,8 @@
     "negative": 430,
     "neutral": 15,
     "positive": 21
-   }
+   },
+   "change_pct": -23
   },
   {
    "id": 15,
@@ -61,7 +64,8 @@
     "negative": 399,
     "neutral": 27,
     "positive": 8
-   }
+   },
+   "change_pct": 10
   },
   {
    "id": 8,
@@ -75,7 +79,8 @@
     "negative": 2,
     "neutral": 0,
     "positive": 399
-   }
+   },
+   "change_pct": 27
   },
   {
    "id": 19,
@@ -89,7 +94,8 @@
     "negative": 309,
     "neutral": 48,
     "positive": 7
-   }
+   },
+   "change_pct": -12
   },
   {
    "id": 16,
@@ -103,7 +109,8 @@
     "negative": 22,
     "neutral": 28,
     "positive": 303
-   }
+   },
+   "change_pct": -22
   },
   {
    "id": 12,
@@ -117,7 +124,8 @@
     "negative": 271,
     "neutral": 56,
     "positive": 14
-   }
+   },
+   "change_pct": 26
   },
   {
    "id": 9,
@@ -131,7 +139,8 @@
     "negative": 303,
     "neutral": 16,
     "positive": 4
-   }
+   },
+   "change_pct": -23
   },
   {
    "id": 3,
@@ -145,7 +154,8 @@
     "negative": 314,
     "neutral": 0,
     "positive": 1
-   }
+   },
+   "change_pct": -39
   },
   {
    "id": 1,
@@ -159,7 +169,8 @@
     "negative": 280,
     "neutral": 16,
     "positive": 2
-   }
+   },
+   "change_pct": -28
   },
   {
    "id": 18,
@@ -173,7 +184,8 @@
     "negative": 190,
     "neutral": 77,
     "positive": 17
-   }
+   },
+   "change_pct": -29
   },
   {
    "id": 5,
@@ -187,7 +199,8 @@
     "negative": 246,
     "neutral": 7,
     "positive": 9
-   }
+   },
+   "change_pct": -29
   },
   {
    "id": 14,
@@ -201,7 +214,8 @@
     "negative": 206,
     "neutral": 21,
     "positive": 7
-   }
+   },
+   "change_pct": -47
   },
   {
    "id": 7,
@@ -215,7 +229,8 @@
     "negative": 200,
     "neutral": 9,
     "positive": 4
-   }
+   },
+   "change_pct": -12
   },
   {
    "id": 0,
@@ -229,7 +244,8 @@
     "negative": 7,
     "neutral": 11,
     "positive": 165
-   }
+   },
+   "change_pct": -22
   },
   {
    "id": 10,
@@ -243,7 +259,8 @@
     "negative": 167,
     "neutral": 5,
     "positive": 1
-   }
+   },
+   "change_pct": -40
   },
   {
    "id": 17,
@@ -257,7 +274,8 @@
     "negative": 149,
     "neutral": 7,
     "positive": 3
-   }
+   },
+   "change_pct": -67
   },
   {
    "id": 6,
@@ -271,7 +289,8 @@
     "negative": 104,
     "neutral": 14,
     "positive": 27
-   }
+   },
+   "change_pct": 145
   },
   {
    "id": 13,
@@ -285,7 +304,34 @@
     "negative": 113,
     "neutral": 15,
     "positive": 4
-   }
+   },
+   "change_pct": 200
   }
+ ],
+ "signals": [
+  {
+   "kind": "biggest",
+   "theme_id": 2
+  },
+  {
+   "kind": "most_negative",
+   "theme_id": 3
+  },
+  {
+   "kind": "rising",
+   "theme_id": 12
+  },
+  {
+   "kind": "top_praise",
+   "theme_id": 8
+  }
+ ],
+ "categories": [
+  "Payments & Transactions",
+  "Rewards & Cashback",
+  "App Experience & Privacy",
+  "Positive Feedback",
+  "Customer Support",
+  "General Dissatisfaction"
  ]
 }

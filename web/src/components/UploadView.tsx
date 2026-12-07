@@ -10,7 +10,7 @@ export function UploadView({ maxRows, uploadsLeftToday }: { maxRows: number; upl
 
   return (
     <section className="mx-auto max-w-3xl">
-      <SectionTitle title="Try Sift on your own feedback"
+      <SectionTitle title="Try Sift on your own feedback" icon="upload" color="#00b894"
         subtitle={`Upload a CSV and get ranked themes and cited answers in about a minute. One upload per visit, up to ${maxRows} rows.`} />
       <Card className="p-2">
         <button type="button" onClick={() => input.current?.click()}

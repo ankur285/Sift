@@ -20,11 +20,16 @@ export interface ThemeRow {
   pct_negative: number;
   avg_rating: number | null;
   sentiment: SentimentCounts;
+  change_pct: number | null; // last 4 weeks vs the 4 before
 }
+
+export type SignalKind = "biggest" | "most_negative" | "rising" | "top_praise";
 
 export interface Overview {
   kpis: Kpis;
   themes: ThemeRow[];
+  signals: { kind: SignalKind; theme_id: number }[];
+  categories: string[]; // volume order; fixes each category's color
 }
 
 export interface Quote {
