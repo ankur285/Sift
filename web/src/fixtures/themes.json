@@ -1,0 +1,4502 @@
+{
+ "2": {
+  "id": 2,
+  "name": "Cashback reduced or not received",
+  "parent": "Rewards & Cashback",
+  "description": "Users complain that cashback on bill payments has shrunk to negligible amounts, been replaced by coupons or points, or was never credited.",
+  "mentions": 497,
+  "sentiment": {
+   "negative": 446,
+   "neutral": 30,
+   "positive": 21
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 19
+   },
+   {
+    "date": "2026-06-07",
+    "count": 38
+   },
+   {
+    "date": "2026-06-14",
+    "count": 17
+   },
+   {
+    "date": "2026-06-21",
+    "count": 25
+   },
+   {
+    "date": "2026-06-28",
+    "count": 24
+   },
+   {
+    "date": "2026-07-05",
+    "count": 32
+   },
+   {
+    "date": "2026-07-12",
+    "count": 15
+   },
+   {
+    "date": "2026-07-19",
+    "count": 21
+   },
+   {
+    "date": "2026-07-26",
+    "count": 26
+   },
+   {
+    "date": "2026-08-02",
+    "count": 18
+   },
+   {
+    "date": "2026-08-09",
+    "count": 18
+   },
+   {
+    "date": "2026-08-16",
+    "count": 33
+   },
+   {
+    "date": "2026-08-23",
+    "count": 19
+   },
+   {
+    "date": "2026-08-30",
+    "count": 11
+   },
+   {
+    "date": "2026-09-06",
+    "count": 22
+   },
+   {
+    "date": "2026-09-13",
+    "count": 21
+   },
+   {
+    "date": "2026-09-20",
+    "count": 11
+   },
+   {
+    "date": "2026-09-27",
+    "count": 20
+   },
+   {
+    "date": "2026-10-04",
+    "count": 18
+   },
+   {
+    "date": "2026-10-11",
+    "count": 16
+   },
+   {
+    "date": "2026-10-18",
+    "count": 14
+   },
+   {
+    "date": "2026-10-25",
+    "count": 8
+   },
+   {
+    "date": "2026-11-01",
+    "count": 13
+   },
+   {
+    "date": "2026-11-08",
+    "count": 11
+   },
+   {
+    "date": "2026-11-15",
+    "count": 17
+   },
+   {
+    "date": "2026-11-22",
+    "count": 10
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "Atleast they don't promise fake rewards",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "When customer support is contacted, they are asking for screenshot.",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Cashback offer (Rs 100) on hdfc cc bill payment was not honoured.",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "not a single rs cashback even on payment of 25000 credit card bill",
+    "date": "2026-11-20",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "upto ₹200 cashback is shown and you get ₹1 cashback",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "flat rs.50 off on myntra and then on cred you get credited points no cashback",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "cashback is negligible",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Cashback was expiring every time",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "shurume cashback aa raha tha par ab nahi aa raha he",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "no cashback only use less coins..",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "haven't received any meaningful cashback or usable rewards",
+    "date": "2026-11-15",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "abhi cashback nahi milata",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "No cash back sine long.",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "now it barely offers anything meaningful",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "No Cashback at all!!!",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "4": {
+  "id": 4,
+  "name": "Payments stuck, pending or not credited",
+  "parent": "Payments & Transactions",
+  "description": "Users report money debited but not credited, credit card payments pending for days, Autopay that cannot be cancelled, and resulting late fees.",
+  "mentions": 467,
+  "sentiment": {
+   "negative": 442,
+   "neutral": 13,
+   "positive": 12
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 12
+   },
+   {
+    "date": "2026-06-07",
+    "count": 40
+   },
+   {
+    "date": "2026-06-14",
+    "count": 11
+   },
+   {
+    "date": "2026-06-21",
+    "count": 17
+   },
+   {
+    "date": "2026-06-28",
+    "count": 23
+   },
+   {
+    "date": "2026-07-05",
+    "count": 28
+   },
+   {
+    "date": "2026-07-12",
+    "count": 18
+   },
+   {
+    "date": "2026-07-19",
+    "count": 22
+   },
+   {
+    "date": "2026-07-26",
+    "count": 23
+   },
+   {
+    "date": "2026-08-02",
+    "count": 28
+   },
+   {
+    "date": "2026-08-09",
+    "count": 27
+   },
+   {
+    "date": "2026-08-16",
+    "count": 21
+   },
+   {
+    "date": "2026-08-23",
+    "count": 17
+   },
+   {
+    "date": "2026-08-30",
+    "count": 13
+   },
+   {
+    "date": "2026-09-06",
+    "count": 23
+   },
+   {
+    "date": "2026-09-13",
+    "count": 15
+   },
+   {
+    "date": "2026-09-20",
+    "count": 13
+   },
+   {
+    "date": "2026-09-27",
+    "count": 10
+   },
+   {
+    "date": "2026-10-04",
+    "count": 14
+   },
+   {
+    "date": "2026-10-11",
+    "count": 25
+   },
+   {
+    "date": "2026-10-18",
+    "count": 15
+   },
+   {
+    "date": "2026-10-25",
+    "count": 13
+   },
+   {
+    "date": "2026-11-01",
+    "count": 18
+   },
+   {
+    "date": "2026-11-08",
+    "count": 10
+   },
+   {
+    "date": "2026-11-15",
+    "count": 7
+   },
+   {
+    "date": "2026-11-22",
+    "count": 4
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "my money is stuck",
+    "date": "2026-11-22",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "payment failure slow down when you pay marchant",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Had to pay 3 late payment FEES on Credit Card back to back becuase of CRED. They don't even take responsibility.",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Refund and payable amount was not reflecting earlier.",
+    "date": "2026-11-16",
+    "rating": 4.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "wrongly paid because of you -I lost ₹2600/-",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "no proper support for wrong payments",
+    "date": "2026-11-13",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "payment got stuck since 2 nov still not resolved",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "They deduct your money, fail to credit the recipient, and hilariously say, 'Go to your bank.'",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "credit payment krne ke baad bhi baar amount due ka notification aata rhata hai",
+    "date": "2026-11-11",
+    "rating": 3.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "the app is not fetching real time due amount while paying bills",
+    "date": "2026-11-10",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "now I have to go through so many steps to pay my credit card bill",
+    "date": "2026-11-10",
+    "rating": 4.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "The money was ultimately refunded.",
+    "date": "2026-11-06",
+    "rating": 3.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "amount deduct but not done payment",
+    "date": "2026-11-06",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "slow bank",
+    "date": "2026-11-06",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "they stated they were unable to resolve the issue and directed me to contact my bank instead",
+    "date": "2026-11-06",
+    "rating": 3.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "11": {
+  "id": 11,
+  "name": "AI chatbot, no human support",
+  "parent": "Customer Support",
+  "description": "Users can't reach a human agent or customer care number, the AI chatbot misunderstands queries, and tickets are closed unresolved.",
+  "mentions": 466,
+  "sentiment": {
+   "negative": 430,
+   "neutral": 15,
+   "positive": 21
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 11
+   },
+   {
+    "date": "2026-06-07",
+    "count": 26
+   },
+   {
+    "date": "2026-06-14",
+    "count": 16
+   },
+   {
+    "date": "2026-06-21",
+    "count": 23
+   },
+   {
+    "date": "2026-06-28",
+    "count": 23
+   },
+   {
+    "date": "2026-07-05",
+    "count": 21
+   },
+   {
+    "date": "2026-07-12",
+    "count": 19
+   },
+   {
+    "date": "2026-07-19",
+    "count": 19
+   },
+   {
+    "date": "2026-07-26",
+    "count": 13
+   },
+   {
+    "date": "2026-08-02",
+    "count": 23
+   },
+   {
+    "date": "2026-08-09",
+    "count": 16
+   },
+   {
+    "date": "2026-08-16",
+    "count": 12
+   },
+   {
+    "date": "2026-08-23",
+    "count": 29
+   },
+   {
+    "date": "2026-08-30",
+    "count": 9
+   },
+   {
+    "date": "2026-09-06",
+    "count": 24
+   },
+   {
+    "date": "2026-09-13",
+    "count": 20
+   },
+   {
+    "date": "2026-09-20",
+    "count": 12
+   },
+   {
+    "date": "2026-09-27",
+    "count": 19
+   },
+   {
+    "date": "2026-10-04",
+    "count": 16
+   },
+   {
+    "date": "2026-10-11",
+    "count": 21
+   },
+   {
+    "date": "2026-10-18",
+    "count": 20
+   },
+   {
+    "date": "2026-10-25",
+    "count": 17
+   },
+   {
+    "date": "2026-11-01",
+    "count": 19
+   },
+   {
+    "date": "2026-11-08",
+    "count": 11
+   },
+   {
+    "date": "2026-11-15",
+    "count": 9
+   },
+   {
+    "date": "2026-11-22",
+    "count": 18
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "zero support for cred team",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "when I call customer care they are also saying that we unable to",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "have to chase support team ,they also close ur tickets after some calls. no support no solution only tickets.",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "0 customer support",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "App is becoming much worse after speaking with the team.",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "your chatbot repeated reply only one this but not resolved my enquiry",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "they deactivated my account and when I wrote mail they said they called me. I did not receive any call.",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "now I want to talk to your customer support but I can't connect with them",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "even no one is replying on email and there is no way to talk someone",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "upon asking what point is breached they don't have any answer",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "already I wrote a mail from cred grievance.but no one is respond.",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "no human support, chatbot don't understand anything",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "There is no support .",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I was blocked while opening it a long time ago and now i tried again and send them mail to unblock but they didn't respond.",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "when I asked how can I withdraw all my consent regarding data sharing, I get the standard answer \" I understand your frustration\".",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "15": {
+  "id": 15,
+  "name": "Cred Cash loans and credit issues",
+  "parent": "Payments & Transactions",
+  "description": "Users report Cred Cash withdrawals not credited, blocked access, loan inquiries hurting CIBIL, and fraud or account update problems.",
+  "mentions": 434,
+  "sentiment": {
+   "negative": 399,
+   "neutral": 27,
+   "positive": 8
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 13
+   },
+   {
+    "date": "2026-06-07",
+    "count": 21
+   },
+   {
+    "date": "2026-06-14",
+    "count": 14
+   },
+   {
+    "date": "2026-06-21",
+    "count": 22
+   },
+   {
+    "date": "2026-06-28",
+    "count": 23
+   },
+   {
+    "date": "2026-07-05",
+    "count": 24
+   },
+   {
+    "date": "2026-07-12",
+    "count": 18
+   },
+   {
+    "date": "2026-07-19",
+    "count": 24
+   },
+   {
+    "date": "2026-07-26",
+    "count": 10
+   },
+   {
+    "date": "2026-08-02",
+    "count": 7
+   },
+   {
+    "date": "2026-08-09",
+    "count": 15
+   },
+   {
+    "date": "2026-08-16",
+    "count": 13
+   },
+   {
+    "date": "2026-08-23",
+    "count": 27
+   },
+   {
+    "date": "2026-08-30",
+    "count": 15
+   },
+   {
+    "date": "2026-09-06",
+    "count": 15
+   },
+   {
+    "date": "2026-09-13",
+    "count": 17
+   },
+   {
+    "date": "2026-09-20",
+    "count": 6
+   },
+   {
+    "date": "2026-09-27",
+    "count": 20
+   },
+   {
+    "date": "2026-10-04",
+    "count": 16
+   },
+   {
+    "date": "2026-10-11",
+    "count": 19
+   },
+   {
+    "date": "2026-10-18",
+    "count": 16
+   },
+   {
+    "date": "2026-10-25",
+    "count": 11
+   },
+   {
+    "date": "2026-11-01",
+    "count": 12
+   },
+   {
+    "date": "2026-11-08",
+    "count": 17
+   },
+   {
+    "date": "2026-11-15",
+    "count": 11
+   },
+   {
+    "date": "2026-11-22",
+    "count": 28
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "I can't apply for a cred-idfc credit card i really want but cred put me in queue",
+    "date": "2026-11-22",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "even though I am an old user of cred and have great track record as well",
+    "date": "2026-11-22",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "after that unable to add my bank account to my cred..what can I do for add ? need solution",
+    "date": "2026-11-22",
+    "rating": 4.0,
+    "type": "question",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Fraud activity detected with sbi fastag just when activated cred app",
+    "date": "2026-11-22",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "despite of linking my new number with Aadhar and all it should get you know linked because of the KYC it should fetch all the details but it is not",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "these guys are just deducting the EMI but not telling what amount is due",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "don't believe in cibil report",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Not able to foreclose the loan by HSBC and ICICI Bank accounts",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "My personal loan last emi installment collected from me but not paid to dbs bank",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "lenders Don provide NOC and never close ur loan status from civil",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "no NOC from lenders",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Better avoid using this App to save yourself downgrade of CIBIL Score and Late Fee.",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I had cancel my insurance in loan but during foreclosure time they added insurance premiums",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Cred cash isn't working from last 2 days",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "it shows a small installment and after the loan is completed, it finally increases the interest rate and makes the installment bigger.",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "8": {
+  "id": 8,
+  "name": "Easy, fast app experience",
+  "parent": "Positive Feedback",
+  "description": "Users praise the app as fast, easy to use, well optimised, and improved over time.",
+  "mentions": 401,
+  "sentiment": {
+   "negative": 2,
+   "neutral": 0,
+   "positive": 399
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 22
+   },
+   {
+    "date": "2026-06-07",
+    "count": 20
+   },
+   {
+    "date": "2026-06-14",
+    "count": 15
+   },
+   {
+    "date": "2026-06-21",
+    "count": 22
+   },
+   {
+    "date": "2026-06-28",
+    "count": 16
+   },
+   {
+    "date": "2026-07-05",
+    "count": 18
+   },
+   {
+    "date": "2026-07-12",
+    "count": 17
+   },
+   {
+    "date": "2026-07-19",
+    "count": 8
+   },
+   {
+    "date": "2026-07-26",
+    "count": 14
+   },
+   {
+    "date": "2026-08-02",
+    "count": 13
+   },
+   {
+    "date": "2026-08-09",
+    "count": 19
+   },
+   {
+    "date": "2026-08-16",
+    "count": 19
+   },
+   {
+    "date": "2026-08-23",
+    "count": 14
+   },
+   {
+    "date": "2026-08-30",
+    "count": 15
+   },
+   {
+    "date": "2026-09-06",
+    "count": 14
+   },
+   {
+    "date": "2026-09-13",
+    "count": 13
+   },
+   {
+    "date": "2026-09-20",
+    "count": 15
+   },
+   {
+    "date": "2026-09-27",
+    "count": 16
+   },
+   {
+    "date": "2026-10-04",
+    "count": 23
+   },
+   {
+    "date": "2026-10-11",
+    "count": 12
+   },
+   {
+    "date": "2026-10-18",
+    "count": 8
+   },
+   {
+    "date": "2026-10-25",
+    "count": 6
+   },
+   {
+    "date": "2026-11-01",
+    "count": 20
+   },
+   {
+    "date": "2026-11-08",
+    "count": 16
+   },
+   {
+    "date": "2026-11-15",
+    "count": 13
+   },
+   {
+    "date": "2026-11-22",
+    "count": 13
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "very very good app",
+    "date": "2026-11-21",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Excellent app for all needs",
+    "date": "2026-11-20",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Pretty easy & safe to use!",
+    "date": "2026-11-19",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "I'm a satisfied user of cred. its good",
+    "date": "2026-11-19",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Pretty easy & safe to use!",
+    "date": "2026-11-19",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "best online upi app",
+    "date": "2026-11-19",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "What an outstanding application this is.",
+    "date": "2026-11-18",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "The app looks modern, and its main features are generally easy to find.",
+    "date": "2026-11-18",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "excellent stuff this absolutely brilliant",
+    "date": "2026-11-18",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "many more features",
+    "date": "2026-11-18",
+    "rating": 4.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "very easy to understand",
+    "date": "2026-11-17",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "my experience with this app is awesome",
+    "date": "2026-11-17",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "this app is to easy to handle",
+    "date": "2026-11-16",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "fast access",
+    "date": "2026-11-15",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "best app and secure & robust",
+    "date": "2026-11-15",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   }
+  ]
+ },
+ "19": {
+  "id": 19,
+  "name": "Privacy, permissions and account deletion",
+  "parent": "App Experience & Privacy",
+  "description": "Users object to excessive permissions and data access, unwanted SMS, and the inability to delete or unpause accounts.",
+  "mentions": 364,
+  "sentiment": {
+   "negative": 309,
+   "neutral": 48,
+   "positive": 7
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 9
+   },
+   {
+    "date": "2026-06-07",
+    "count": 16
+   },
+   {
+    "date": "2026-06-14",
+    "count": 17
+   },
+   {
+    "date": "2026-06-21",
+    "count": 20
+   },
+   {
+    "date": "2026-06-28",
+    "count": 37
+   },
+   {
+    "date": "2026-07-05",
+    "count": 17
+   },
+   {
+    "date": "2026-07-12",
+    "count": 14
+   },
+   {
+    "date": "2026-07-19",
+    "count": 19
+   },
+   {
+    "date": "2026-07-26",
+    "count": 11
+   },
+   {
+    "date": "2026-08-02",
+    "count": 9
+   },
+   {
+    "date": "2026-08-09",
+    "count": 15
+   },
+   {
+    "date": "2026-08-16",
+    "count": 11
+   },
+   {
+    "date": "2026-08-23",
+    "count": 15
+   },
+   {
+    "date": "2026-08-30",
+    "count": 9
+   },
+   {
+    "date": "2026-09-06",
+    "count": 24
+   },
+   {
+    "date": "2026-09-13",
+    "count": 11
+   },
+   {
+    "date": "2026-09-20",
+    "count": 8
+   },
+   {
+    "date": "2026-09-27",
+    "count": 10
+   },
+   {
+    "date": "2026-10-04",
+    "count": 11
+   },
+   {
+    "date": "2026-10-11",
+    "count": 13
+   },
+   {
+    "date": "2026-10-18",
+    "count": 13
+   },
+   {
+    "date": "2026-10-25",
+    "count": 12
+   },
+   {
+    "date": "2026-11-01",
+    "count": 20
+   },
+   {
+    "date": "2026-11-08",
+    "count": 4
+   },
+   {
+    "date": "2026-11-15",
+    "count": 10
+   },
+   {
+    "date": "2026-11-22",
+    "count": 9
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "After 10 days of repeated follows on permanent account and data deletion, I have got responses like below",
+    "date": "2026-11-22",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "due to a technical issue, your account has not been deleted yet",
+    "date": "2026-11-22",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Requires access to credit information of users",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "it is not letting me access my account",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "They did not fix my issue yet and told me to deactivate all my cards apps etc.",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "unable to remove autopay",
+    "date": "2026-11-17",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "dont place auto pay",
+    "date": "2026-11-17",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Cred only takes your information for their benifit.",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "they don't allow to close the account",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "best app and secure & robust",
+    "date": "2026-11-15",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "I received a generic automated email directing me back to the same ineffective bot",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "need much more transparency on data privacy though",
+    "date": "2026-11-14",
+    "rating": 5.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "It also collects other apps and financial data.",
+    "date": "2026-11-12",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "This is a fraudulent app that allows others to log into your account and make unauthorized payments.",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "they confirmed that the unauthorized login and transactions occurred without any OTP, CVV, or any suspicious links.",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "16": {
+  "id": 16,
+  "name": "Praise for credit card bill payments",
+  "parent": "Positive Feedback",
+  "description": "Users like the app for easy, smooth credit card bill payments and helpful payment reminders.",
+  "mentions": 353,
+  "sentiment": {
+   "negative": 22,
+   "neutral": 28,
+   "positive": 303
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 16
+   },
+   {
+    "date": "2026-06-07",
+    "count": 19
+   },
+   {
+    "date": "2026-06-14",
+    "count": 18
+   },
+   {
+    "date": "2026-06-21",
+    "count": 12
+   },
+   {
+    "date": "2026-06-28",
+    "count": 14
+   },
+   {
+    "date": "2026-07-05",
+    "count": 15
+   },
+   {
+    "date": "2026-07-12",
+    "count": 19
+   },
+   {
+    "date": "2026-07-19",
+    "count": 6
+   },
+   {
+    "date": "2026-07-26",
+    "count": 20
+   },
+   {
+    "date": "2026-08-02",
+    "count": 9
+   },
+   {
+    "date": "2026-08-09",
+    "count": 14
+   },
+   {
+    "date": "2026-08-16",
+    "count": 18
+   },
+   {
+    "date": "2026-08-23",
+    "count": 9
+   },
+   {
+    "date": "2026-08-30",
+    "count": 16
+   },
+   {
+    "date": "2026-09-06",
+    "count": 8
+   },
+   {
+    "date": "2026-09-13",
+    "count": 19
+   },
+   {
+    "date": "2026-09-20",
+    "count": 7
+   },
+   {
+    "date": "2026-09-27",
+    "count": 9
+   },
+   {
+    "date": "2026-10-04",
+    "count": 22
+   },
+   {
+    "date": "2026-10-11",
+    "count": 13
+   },
+   {
+    "date": "2026-10-18",
+    "count": 9
+   },
+   {
+    "date": "2026-10-25",
+    "count": 15
+   },
+   {
+    "date": "2026-11-01",
+    "count": 16
+   },
+   {
+    "date": "2026-11-08",
+    "count": 12
+   },
+   {
+    "date": "2026-11-15",
+    "count": 6
+   },
+   {
+    "date": "2026-11-22",
+    "count": 12
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "These applications provide a seamless experience that allows for efficient and secure transactions with just a few taps on a screen.",
+    "date": "2026-11-22",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "the intuitive design that makes tracking expenses and settling bills feel entirely effortless",
+    "date": "2026-11-22",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "It should track rewards, annual charges, launge access, etc",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "request",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "all bills fast and helpful",
+    "date": "2026-11-19",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "I found it useful to see",
+    "date": "2026-11-18",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "good for credit card bill payment.",
+    "date": "2026-11-18",
+    "rating": 4.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "paytm & MobiKwik are good & fast apps for payments, recharges",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Get the best offers on credit card bill payments.",
+    "date": "2026-11-18",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "cred is the best ever app for scan and pay",
+    "date": "2026-11-18",
+    "rating": 4.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "It works fine just for tracking credit card bills",
+    "date": "2026-11-17",
+    "rating": 1.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Very helpful to instant paying.",
+    "date": "2026-11-16",
+    "rating": 3.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "One of the best payment apps.",
+    "date": "2026-11-16",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "best application to payment for use all purpose",
+    "date": "2026-11-14",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "credit app very very nice",
+    "date": "2026-11-12",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "very good for online payment",
+    "date": "2026-11-12",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   }
+  ]
+ },
+ "12": {
+  "id": 12,
+  "name": "Bill payment fees and feature gaps",
+  "parent": "Payments & Transactions",
+  "description": "Users complain about platform charges, unexpected fees and EMI conversions, and request features like receipt sharing and bond holdings.",
+  "mentions": 341,
+  "sentiment": {
+   "negative": 271,
+   "neutral": 56,
+   "positive": 14
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 14
+   },
+   {
+    "date": "2026-06-07",
+    "count": 27
+   },
+   {
+    "date": "2026-06-14",
+    "count": 6
+   },
+   {
+    "date": "2026-06-21",
+    "count": 9
+   },
+   {
+    "date": "2026-06-28",
+    "count": 17
+   },
+   {
+    "date": "2026-07-05",
+    "count": 14
+   },
+   {
+    "date": "2026-07-12",
+    "count": 19
+   },
+   {
+    "date": "2026-07-19",
+    "count": 15
+   },
+   {
+    "date": "2026-07-26",
+    "count": 18
+   },
+   {
+    "date": "2026-08-02",
+    "count": 19
+   },
+   {
+    "date": "2026-08-09",
+    "count": 16
+   },
+   {
+    "date": "2026-08-16",
+    "count": 13
+   },
+   {
+    "date": "2026-08-23",
+    "count": 16
+   },
+   {
+    "date": "2026-08-30",
+    "count": 9
+   },
+   {
+    "date": "2026-09-06",
+    "count": 10
+   },
+   {
+    "date": "2026-09-13",
+    "count": 13
+   },
+   {
+    "date": "2026-09-20",
+    "count": 11
+   },
+   {
+    "date": "2026-09-27",
+    "count": 7
+   },
+   {
+    "date": "2026-10-04",
+    "count": 19
+   },
+   {
+    "date": "2026-10-11",
+    "count": 9
+   },
+   {
+    "date": "2026-10-18",
+    "count": 7
+   },
+   {
+    "date": "2026-10-25",
+    "count": 4
+   },
+   {
+    "date": "2026-11-01",
+    "count": 15
+   },
+   {
+    "date": "2026-11-08",
+    "count": 23
+   },
+   {
+    "date": "2026-11-15",
+    "count": 8
+   },
+   {
+    "date": "2026-11-22",
+    "count": 3
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "there are much simpler apps with bill payment reminders",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "plz add option to show holding bonds also in cred app",
+    "date": "2026-11-20",
+    "rating": 4.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "made a disputed transaction from my card of 98,500 rupees without my permission",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "the user experience has deteriorated significantly over time. Instead making payments simpler and more convenient, CRED now seems to be adding unnecessary friction",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I was charged for a complementary dessert",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "showing wrong bill amount to unused card instead of show used card amount",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "app is too cluttered. takes around 15-20 taps just to reach the credit card payment page",
+    "date": "2026-11-13",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Cred showing offers on its products but whenever I search same product on some other app they already cheaper than the cred...",
+    "date": "2026-11-10",
+    "rating": 4.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "even the bills are paid out of the app, the app fetches the real time dues and shows the exact amount to be paid",
+    "date": "2026-11-10",
+    "rating": 2.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "if I select custom amount,then it keeps on asking and popping and I have to search for everything",
+    "date": "2026-11-10",
+    "rating": 4.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I feel that is not enough benefit for sharing my spends data and credit information with CRED",
+    "date": "2026-11-10",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Currently, users have to manually search through the app just to find their RuPay card balance.",
+    "date": "2026-11-08",
+    "rating": 3.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Glorified advertisement delivery app disguised as a UPI/credit card payments/ rewards app.",
+    "date": "2026-11-08",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "the amount of personal and financial data the app collects, particularly information related to bills and payment transactions",
+    "date": "2026-11-08",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "get his with a 31 rupee \"loading charge\" for using that same credit card",
+    "date": "2026-11-07",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "9": {
+  "id": 9,
+  "name": "App slowness, crashes and update issues",
+  "parent": "App Experience & Privacy",
+  "description": "Users report the app is slow, crashes, fails to open after upgrades, consumes memory, and updates too often.",
+  "mentions": 323,
+  "sentiment": {
+   "negative": 303,
+   "neutral": 16,
+   "positive": 4
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 41
+   },
+   {
+    "date": "2026-06-07",
+    "count": 18
+   },
+   {
+    "date": "2026-06-14",
+    "count": 9
+   },
+   {
+    "date": "2026-06-21",
+    "count": 19
+   },
+   {
+    "date": "2026-06-28",
+    "count": 18
+   },
+   {
+    "date": "2026-07-05",
+    "count": 6
+   },
+   {
+    "date": "2026-07-12",
+    "count": 10
+   },
+   {
+    "date": "2026-07-19",
+    "count": 15
+   },
+   {
+    "date": "2026-07-26",
+    "count": 9
+   },
+   {
+    "date": "2026-08-02",
+    "count": 14
+   },
+   {
+    "date": "2026-08-09",
+    "count": 15
+   },
+   {
+    "date": "2026-08-16",
+    "count": 14
+   },
+   {
+    "date": "2026-08-23",
+    "count": 8
+   },
+   {
+    "date": "2026-08-30",
+    "count": 15
+   },
+   {
+    "date": "2026-09-06",
+    "count": 10
+   },
+   {
+    "date": "2026-09-13",
+    "count": 10
+   },
+   {
+    "date": "2026-09-20",
+    "count": 4
+   },
+   {
+    "date": "2026-09-27",
+    "count": 10
+   },
+   {
+    "date": "2026-10-04",
+    "count": 22
+   },
+   {
+    "date": "2026-10-11",
+    "count": 11
+   },
+   {
+    "date": "2026-10-18",
+    "count": 6
+   },
+   {
+    "date": "2026-10-25",
+    "count": 5
+   },
+   {
+    "date": "2026-11-01",
+    "count": 11
+   },
+   {
+    "date": "2026-11-08",
+    "count": 3
+   },
+   {
+    "date": "2026-11-15",
+    "count": 7
+   },
+   {
+    "date": "2026-11-22",
+    "count": 13
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "aplication not working properly",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I don't know why these keep getting updated every day or two.",
+    "date": "2026-11-21",
+    "rating": 4.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "This used to be a simple app",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "bakwaas app doesn't work properly",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "becoming useless app",
+    "date": "2026-11-20",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Cred is in no sense rewarding anymore at least in my POV and it has joined the club of other gateway apps. Nothing special or rewarding left.",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Not getting worse, it's worsen.",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "it's showing under maintenance from last 2 days",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "the app is also not opening",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "very bad experience.",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "why force to do update",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "last 10 days there is not open cred app",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "what is reason",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "question",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "FORCES TO UPDATE TO CONTINUE USING",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "their in-app bot was completely useless",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "3": {
+  "id": 3,
+  "name": "App called fraud or worst",
+  "parent": "General Dissatisfaction",
+  "description": "Users express strong general dissatisfaction, calling the app a scam, fraudulent, or the worst and advising others to uninstall.",
+  "mentions": 315,
+  "sentiment": {
+   "negative": 314,
+   "neutral": 0,
+   "positive": 1
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 7
+   },
+   {
+    "date": "2026-06-07",
+    "count": 21
+   },
+   {
+    "date": "2026-06-14",
+    "count": 11
+   },
+   {
+    "date": "2026-06-21",
+    "count": 12
+   },
+   {
+    "date": "2026-06-28",
+    "count": 13
+   },
+   {
+    "date": "2026-07-05",
+    "count": 11
+   },
+   {
+    "date": "2026-07-12",
+    "count": 15
+   },
+   {
+    "date": "2026-07-19",
+    "count": 22
+   },
+   {
+    "date": "2026-07-26",
+    "count": 20
+   },
+   {
+    "date": "2026-08-02",
+    "count": 10
+   },
+   {
+    "date": "2026-08-09",
+    "count": 14
+   },
+   {
+    "date": "2026-08-16",
+    "count": 11
+   },
+   {
+    "date": "2026-08-23",
+    "count": 11
+   },
+   {
+    "date": "2026-08-30",
+    "count": 8
+   },
+   {
+    "date": "2026-09-06",
+    "count": 13
+   },
+   {
+    "date": "2026-09-13",
+    "count": 12
+   },
+   {
+    "date": "2026-09-20",
+    "count": 9
+   },
+   {
+    "date": "2026-09-27",
+    "count": 5
+   },
+   {
+    "date": "2026-10-04",
+    "count": 24
+   },
+   {
+    "date": "2026-10-11",
+    "count": 13
+   },
+   {
+    "date": "2026-10-18",
+    "count": 7
+   },
+   {
+    "date": "2026-10-25",
+    "count": 12
+   },
+   {
+    "date": "2026-11-01",
+    "count": 11
+   },
+   {
+    "date": "2026-11-08",
+    "count": 11
+   },
+   {
+    "date": "2026-11-15",
+    "count": 4
+   },
+   {
+    "date": "2026-11-22",
+    "count": 8
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "i never recommend anyone to use it",
+    "date": "2026-11-22",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "collects your financial information and use it or sell it to others",
+    "date": "2026-11-22",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Absolute scam, please stay away from such apps",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Fraud marketing.",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "CRED is a fraud App in Case of Buy Paid CIBIL Report.",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "worst app of India bad experience",
+    "date": "2026-11-17",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "world poor and fraud service app very very bad",
+    "date": "2026-11-17",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "very very very worst app",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "GARBAGE!",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Don't use this app for transactions",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "purchased insurance through them. it is full of mistakes",
+    "date": "2026-11-09",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Waste of time and money by using this app",
+    "date": "2026-11-09",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "sayad ye sell ho gaya",
+    "date": "2026-11-08",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "they are fraud guys don't trust",
+    "date": "2026-11-06",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "if you want to waste your time go for it...",
+    "date": "2026-11-06",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "1": {
+  "id": 1,
+  "name": "Insurance, FASTag and store order failures",
+  "parent": "Payments & Transactions",
+  "description": "Users report insurance policies not issued, FASTag recharges misdirected, and store orders stuck, wrong, or undelivered with no recourse.",
+  "mentions": 298,
+  "sentiment": {
+   "negative": 280,
+   "neutral": 16,
+   "positive": 2
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 13
+   },
+   {
+    "date": "2026-06-07",
+    "count": 6
+   },
+   {
+    "date": "2026-06-14",
+    "count": 17
+   },
+   {
+    "date": "2026-06-21",
+    "count": 10
+   },
+   {
+    "date": "2026-06-28",
+    "count": 13
+   },
+   {
+    "date": "2026-07-05",
+    "count": 5
+   },
+   {
+    "date": "2026-07-12",
+    "count": 13
+   },
+   {
+    "date": "2026-07-19",
+    "count": 10
+   },
+   {
+    "date": "2026-07-26",
+    "count": 14
+   },
+   {
+    "date": "2026-08-02",
+    "count": 10
+   },
+   {
+    "date": "2026-08-09",
+    "count": 11
+   },
+   {
+    "date": "2026-08-16",
+    "count": 15
+   },
+   {
+    "date": "2026-08-23",
+    "count": 11
+   },
+   {
+    "date": "2026-08-30",
+    "count": 6
+   },
+   {
+    "date": "2026-09-06",
+    "count": 15
+   },
+   {
+    "date": "2026-09-13",
+    "count": 17
+   },
+   {
+    "date": "2026-09-20",
+    "count": 11
+   },
+   {
+    "date": "2026-09-27",
+    "count": 10
+   },
+   {
+    "date": "2026-10-04",
+    "count": 11
+   },
+   {
+    "date": "2026-10-11",
+    "count": 7
+   },
+   {
+    "date": "2026-10-18",
+    "count": 19
+   },
+   {
+    "date": "2026-10-25",
+    "count": 16
+   },
+   {
+    "date": "2026-11-01",
+    "count": 13
+   },
+   {
+    "date": "2026-11-08",
+    "count": 7
+   },
+   {
+    "date": "2026-11-15",
+    "count": 8
+   },
+   {
+    "date": "2026-11-22",
+    "count": 10
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "none of the order gets delivered",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "on contacting credd they just wash their hands",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "they use Shadowfox for deliveries and they do not deliver properly",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "They lie about contacting the customer and cancel the deliveries",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "My car claim was rejected because vehicle photos weren't uploaded when upgrading from third-party to comprehensive insurance.",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "CRED never asked for photos but accepted payment and issued the policy.",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "For my bike, insurance was issued for a completely different model despite the correct registration number.",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I couldn't correct it or claim.",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I don't have any refund recently so can't say whether it is fixed or not!",
+    "date": "2026-11-16",
+    "rating": 4.0,
+    "type": "question",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "they are put me on their waiting list last 6-7 months and still in waiting",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "by the time I got the coupon product went out of stock and i Literally waited 15 hrs, still shown out if stock",
+    "date": "2026-11-15",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Ordered Coffee, and they sent nearly expiry item with less than a month left to expire out of 18 months in total.",
+    "date": "2026-11-12",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "they would take strict action and refunded the paid money back.",
+    "date": "2026-11-12",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "they send wrong items, total time waste",
+    "date": "2026-11-12",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "this has been happening very often & cred not handling this wisely!",
+    "date": "2026-11-12",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "18": {
+  "id": 18,
+  "name": "Cluttered UI and dark patterns",
+  "parent": "App Experience & Privacy",
+  "description": "Users find the interface confusing, cluttered, casino-like, full of ads and dark patterns, and lacking dark mode.",
+  "mentions": 284,
+  "sentiment": {
+   "negative": 190,
+   "neutral": 77,
+   "positive": 17
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 14
+   },
+   {
+    "date": "2026-06-07",
+    "count": 23
+   },
+   {
+    "date": "2026-06-14",
+    "count": 9
+   },
+   {
+    "date": "2026-06-21",
+    "count": 11
+   },
+   {
+    "date": "2026-06-28",
+    "count": 17
+   },
+   {
+    "date": "2026-07-05",
+    "count": 17
+   },
+   {
+    "date": "2026-07-12",
+    "count": 8
+   },
+   {
+    "date": "2026-07-19",
+    "count": 10
+   },
+   {
+    "date": "2026-07-26",
+    "count": 5
+   },
+   {
+    "date": "2026-08-02",
+    "count": 14
+   },
+   {
+    "date": "2026-08-09",
+    "count": 10
+   },
+   {
+    "date": "2026-08-16",
+    "count": 11
+   },
+   {
+    "date": "2026-08-23",
+    "count": 4
+   },
+   {
+    "date": "2026-08-30",
+    "count": 16
+   },
+   {
+    "date": "2026-09-06",
+    "count": 17
+   },
+   {
+    "date": "2026-09-13",
+    "count": 10
+   },
+   {
+    "date": "2026-09-20",
+    "count": 10
+   },
+   {
+    "date": "2026-09-27",
+    "count": 6
+   },
+   {
+    "date": "2026-10-04",
+    "count": 13
+   },
+   {
+    "date": "2026-10-11",
+    "count": 12
+   },
+   {
+    "date": "2026-10-18",
+    "count": 11
+   },
+   {
+    "date": "2026-10-25",
+    "count": 6
+   },
+   {
+    "date": "2026-11-01",
+    "count": 12
+   },
+   {
+    "date": "2026-11-08",
+    "count": 4
+   },
+   {
+    "date": "2026-11-15",
+    "count": 7
+   },
+   {
+    "date": "2026-11-22",
+    "count": 7
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "confused in accessibility of some options",
+    "date": "2026-11-21",
+    "rating": 3.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "the font is so tiny and your eyes get stressed to read the text on the app",
+    "date": "2026-11-21",
+    "rating": 3.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "no option to increase font size",
+    "date": "2026-11-21",
+    "rating": 3.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "the app has hundreds of other useless features we never care about",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "there is no dark mode",
+    "date": "2026-11-21",
+    "rating": 3.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "UI doesn't look good in my fold 8 ultra inner display.",
+    "date": "2026-11-19",
+    "rating": 3.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "What was once promoted as a premium platform offering exciting rewards and cashback has now become just another ordinary payment app",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "it to much cluttered less smooth and glitche if open application it fills like entering into ads market and crowded option, with congested ui",
+    "date": "2026-11-13",
+    "rating": 4.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "please make it less glitche",
+    "date": "2026-11-13",
+    "rating": 4.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "some time take long time to solve minor issues",
+    "date": "2026-11-12",
+    "rating": 5.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "कृपया इन समस्याओं को जल्द ठीक करें और यूजर्स को बेहतर सेवा दें",
+    "date": "2026-11-12",
+    "rating": 1.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "Provide the Dark Mode feature",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "On home screen bottom Tool look old classic black box fix it like dock style",
+    "date": "2026-11-10",
+    "rating": 5.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "Features added by the team in recent are not worth the time.",
+    "date": "2026-11-10",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "an option should be added in the Garage where one can upload the vehicle image",
+    "date": "2026-11-05",
+    "rating": 5.0,
+    "type": "request",
+    "sentiment": "neutral"
+   }
+  ]
+ },
+ "5": {
+  "id": 5,
+  "name": "Useless coupons replacing rewards",
+  "parent": "Rewards & Cashback",
+  "description": "Users find reward coupons low-value or non-functional, failing at redemption, and want real cashback instead.",
+  "mentions": 262,
+  "sentiment": {
+   "negative": 246,
+   "neutral": 7,
+   "positive": 9
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 6
+   },
+   {
+    "date": "2026-06-07",
+    "count": 21
+   },
+   {
+    "date": "2026-06-14",
+    "count": 8
+   },
+   {
+    "date": "2026-06-21",
+    "count": 11
+   },
+   {
+    "date": "2026-06-28",
+    "count": 19
+   },
+   {
+    "date": "2026-07-05",
+    "count": 20
+   },
+   {
+    "date": "2026-07-12",
+    "count": 16
+   },
+   {
+    "date": "2026-07-19",
+    "count": 11
+   },
+   {
+    "date": "2026-07-26",
+    "count": 9
+   },
+   {
+    "date": "2026-08-02",
+    "count": 7
+   },
+   {
+    "date": "2026-08-09",
+    "count": 8
+   },
+   {
+    "date": "2026-08-16",
+    "count": 13
+   },
+   {
+    "date": "2026-08-23",
+    "count": 9
+   },
+   {
+    "date": "2026-08-30",
+    "count": 5
+   },
+   {
+    "date": "2026-09-06",
+    "count": 13
+   },
+   {
+    "date": "2026-09-13",
+    "count": 7
+   },
+   {
+    "date": "2026-09-20",
+    "count": 4
+   },
+   {
+    "date": "2026-09-27",
+    "count": 5
+   },
+   {
+    "date": "2026-10-04",
+    "count": 11
+   },
+   {
+    "date": "2026-10-11",
+    "count": 14
+   },
+   {
+    "date": "2026-10-18",
+    "count": 10
+   },
+   {
+    "date": "2026-10-25",
+    "count": 6
+   },
+   {
+    "date": "2026-11-01",
+    "count": 3
+   },
+   {
+    "date": "2026-11-08",
+    "count": 11
+   },
+   {
+    "date": "2026-11-15",
+    "count": 6
+   },
+   {
+    "date": "2026-11-22",
+    "count": 9
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "Rather use the rewards store for discounted products. Sometime one may find good bargain.",
+    "date": "2026-11-22",
+    "rating": 2.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Vouchers are false",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "The promotions seem misleading and merely designed to attract customers.",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "they offer some discounts from fake companies like bonnie snacks and Bleu Label",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "now a days, there are repetitive rewards and coupons that are not too attractive",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "most offers are nothing more than marketing gimmicks",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Showing Fake offers only for increase transaction count",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "i have won rs 10000 worth of Flipkart gift voucher through this app",
+    "date": "2026-11-17",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "daily deals not showing in gift voucher section",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Frauddd",
+    "date": "2026-11-15",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "after 15 hours coupon expires and it is suppose to activate for another 21 hours",
+    "date": "2026-11-15",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Ordered Cashews at 53% but the product received was of lower MRP, resulting in huge discount mismatch.",
+    "date": "2026-11-12",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "instead the rewards are coupons that I probably won't ever use",
+    "date": "2026-11-12",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "In stores offers wont apply if you use gift cards which are always more than gift card amount.",
+    "date": "2026-11-10",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Offers are gimmicks and nothing more",
+    "date": "2026-11-10",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "14": {
+  "id": 14,
+  "name": "Rigged and gimmicky reward games",
+  "parent": "Rewards & Cashback",
+  "description": "Users feel daily rewards and Big Win are rigged marketing gimmicks with slow claims and points lacking useful redemption.",
+  "mentions": 234,
+  "sentiment": {
+   "negative": 206,
+   "neutral": 21,
+   "positive": 7
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 12
+   },
+   {
+    "date": "2026-06-07",
+    "count": 11
+   },
+   {
+    "date": "2026-06-14",
+    "count": 7
+   },
+   {
+    "date": "2026-06-21",
+    "count": 10
+   },
+   {
+    "date": "2026-06-28",
+    "count": 9
+   },
+   {
+    "date": "2026-07-05",
+    "count": 12
+   },
+   {
+    "date": "2026-07-12",
+    "count": 5
+   },
+   {
+    "date": "2026-07-19",
+    "count": 11
+   },
+   {
+    "date": "2026-07-26",
+    "count": 12
+   },
+   {
+    "date": "2026-08-02",
+    "count": 14
+   },
+   {
+    "date": "2026-08-09",
+    "count": 11
+   },
+   {
+    "date": "2026-08-16",
+    "count": 18
+   },
+   {
+    "date": "2026-08-23",
+    "count": 4
+   },
+   {
+    "date": "2026-08-30",
+    "count": 9
+   },
+   {
+    "date": "2026-09-06",
+    "count": 3
+   },
+   {
+    "date": "2026-09-13",
+    "count": 6
+   },
+   {
+    "date": "2026-09-20",
+    "count": 6
+   },
+   {
+    "date": "2026-09-27",
+    "count": 5
+   },
+   {
+    "date": "2026-10-04",
+    "count": 24
+   },
+   {
+    "date": "2026-10-11",
+    "count": 8
+   },
+   {
+    "date": "2026-10-18",
+    "count": 5
+   },
+   {
+    "date": "2026-10-25",
+    "count": 8
+   },
+   {
+    "date": "2026-11-01",
+    "count": 6
+   },
+   {
+    "date": "2026-11-08",
+    "count": 9
+   },
+   {
+    "date": "2026-11-15",
+    "count": 5
+   },
+   {
+    "date": "2026-11-22",
+    "count": 4
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "Don't waste time on the spin wheel.",
+    "date": "2026-11-22",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Rewards are practically useless, cashback is negligible",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "after lakhs of points one packet of kurkure and 20/- off in uber. who will waste time getting this coupon.",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "the reward system is pure marketing gimmick",
+    "date": "2026-11-17",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "there are no worthwhile rewards. If loyal customers aren't valued, there's no reason to continue using this app.",
+    "date": "2026-11-15",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Rewards are almost useless,there is no cashback",
+    "date": "2026-11-13",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "rewards k naam pe gift voucher deti jaise or paise kharch karo isse",
+    "date": "2026-11-12",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Cred has now lost all of its benefits and credibility now. I do not see any benefit of paying via CRED",
+    "date": "2026-11-10",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "now bad experience no clarity related rewards points use",
+    "date": "2026-11-09",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "the rewards offered are extremely low and hardly provide any real value",
+    "date": "2026-11-08",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "the entire lucky draw process lacks transparency",
+    "date": "2026-11-07",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "don't get traped in some credit payment reward. They are pathetic",
+    "date": "2026-11-06",
+    "rating": 3.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "This application tempts you and takes it back without even fulfilling the temptation.",
+    "date": "2026-11-05",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Cred's daily rewards are pre-determined, meaning your choice doesn't change the outcome.",
+    "date": "2026-11-04",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "it lacks genuine excitement and needs improvement.",
+    "date": "2026-11-04",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "7": {
+  "id": 7,
+  "name": "Unhelpful customer care agents",
+  "parent": "Customer Support",
+  "description": "Customers say care executives are hard to reach, scripted, rude, and blame technical issues without resolving problems.",
+  "mentions": 213,
+  "sentiment": {
+   "negative": 200,
+   "neutral": 9,
+   "positive": 4
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 12
+   },
+   {
+    "date": "2026-06-07",
+    "count": 12
+   },
+   {
+    "date": "2026-06-14",
+    "count": 6
+   },
+   {
+    "date": "2026-06-21",
+    "count": 12
+   },
+   {
+    "date": "2026-06-28",
+    "count": 11
+   },
+   {
+    "date": "2026-07-05",
+    "count": 9
+   },
+   {
+    "date": "2026-07-12",
+    "count": 7
+   },
+   {
+    "date": "2026-07-19",
+    "count": 10
+   },
+   {
+    "date": "2026-07-26",
+    "count": 8
+   },
+   {
+    "date": "2026-08-02",
+    "count": 7
+   },
+   {
+    "date": "2026-08-09",
+    "count": 10
+   },
+   {
+    "date": "2026-08-16",
+    "count": 9
+   },
+   {
+    "date": "2026-08-23",
+    "count": 7
+   },
+   {
+    "date": "2026-08-30",
+    "count": 5
+   },
+   {
+    "date": "2026-09-06",
+    "count": 11
+   },
+   {
+    "date": "2026-09-13",
+    "count": 5
+   },
+   {
+    "date": "2026-09-20",
+    "count": 6
+   },
+   {
+    "date": "2026-09-27",
+    "count": 4
+   },
+   {
+    "date": "2026-10-04",
+    "count": 4
+   },
+   {
+    "date": "2026-10-11",
+    "count": 14
+   },
+   {
+    "date": "2026-10-18",
+    "count": 8
+   },
+   {
+    "date": "2026-10-25",
+    "count": 7
+   },
+   {
+    "date": "2026-11-01",
+    "count": 11
+   },
+   {
+    "date": "2026-11-08",
+    "count": 3
+   },
+   {
+    "date": "2026-11-15",
+    "count": 8
+   },
+   {
+    "date": "2026-11-22",
+    "count": 7
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "their support is useless",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I definitely suggest everyone must contact customer service if you have any issues.",
+    "date": "2026-11-20",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Pathetic customer support and backend team",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "worst customer support",
+    "date": "2026-11-17",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Very pathetic customer support.",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "customer care has no clue about this",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "customer care very very poor",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Getting help when something is wrong is frustrating, and the overall customer service has not lived up to expectations.",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Initially, the customer support was very poor.",
+    "date": "2026-11-14",
+    "rating": 4.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "service us very pathetic",
+    "date": "2026-11-13",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Some sellers are pathetic and very rude",
+    "date": "2026-11-12",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "worst customer service",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "their support has gone downhill",
+    "date": "2026-11-10",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Worst customer service.",
+    "date": "2026-11-10",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "useless customer care",
+    "date": "2026-11-09",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "0": {
+  "id": 0,
+  "name": "Praise for cashback and support",
+  "parent": "Positive Feedback",
+  "description": "Customers appreciate generous cashback, vouchers, discounts, and helpful, timely customer support.",
+  "mentions": 183,
+  "sentiment": {
+   "negative": 7,
+   "neutral": 11,
+   "positive": 165
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 5
+   },
+   {
+    "date": "2026-06-07",
+    "count": 14
+   },
+   {
+    "date": "2026-06-14",
+    "count": 8
+   },
+   {
+    "date": "2026-06-21",
+    "count": 5
+   },
+   {
+    "date": "2026-06-28",
+    "count": 2
+   },
+   {
+    "date": "2026-07-05",
+    "count": 10
+   },
+   {
+    "date": "2026-07-12",
+    "count": 7
+   },
+   {
+    "date": "2026-07-19",
+    "count": 4
+   },
+   {
+    "date": "2026-07-26",
+    "count": 6
+   },
+   {
+    "date": "2026-08-02",
+    "count": 7
+   },
+   {
+    "date": "2026-08-09",
+    "count": 10
+   },
+   {
+    "date": "2026-08-16",
+    "count": 9
+   },
+   {
+    "date": "2026-08-23",
+    "count": 5
+   },
+   {
+    "date": "2026-08-30",
+    "count": 5
+   },
+   {
+    "date": "2026-09-06",
+    "count": 15
+   },
+   {
+    "date": "2026-09-13",
+    "count": 4
+   },
+   {
+    "date": "2026-09-20",
+    "count": 7
+   },
+   {
+    "date": "2026-09-27",
+    "count": 3
+   },
+   {
+    "date": "2026-10-04",
+    "count": 12
+   },
+   {
+    "date": "2026-10-11",
+    "count": 8
+   },
+   {
+    "date": "2026-10-18",
+    "count": 4
+   },
+   {
+    "date": "2026-10-25",
+    "count": 8
+   },
+   {
+    "date": "2026-11-01",
+    "count": 10
+   },
+   {
+    "date": "2026-11-08",
+    "count": 7
+   },
+   {
+    "date": "2026-11-15",
+    "count": 5
+   },
+   {
+    "date": "2026-11-22",
+    "count": 3
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "I'm quite impressed by their customer service.",
+    "date": "2026-11-20",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Best app for rewards and cashback!",
+    "date": "2026-11-18",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "My first impression was positive because of its attractive design and clean layout.",
+    "date": "2026-11-18",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Cred i really like the service you provide",
+    "date": "2026-11-13",
+    "rating": 4.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "gives good offers and cash back also",
+    "date": "2026-11-12",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "super cashback given this app",
+    "date": "2026-11-10",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "I am amazed with the too many cashback, gifts, vouchers and discounts on products",
+    "date": "2026-11-10",
+    "rating": 4.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "I'll giving 5 Star for good Service they provided",
+    "date": "2026-11-09",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "they give us lots of rewards and cashback",
+    "date": "2026-11-08",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Problem was solved within days, Keep it up !!!",
+    "date": "2026-11-07",
+    "rating": 4.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "best upi and reward services",
+    "date": "2026-11-06",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "excellent service support",
+    "date": "2026-11-04",
+    "rating": 4.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Great cashback & discounts!",
+    "date": "2026-11-04",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "good good n very good.",
+    "date": "2026-11-03",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "cred cash is a trap for them to earn more intrest",
+    "date": "2026-11-02",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "10": {
+  "id": 10,
+  "name": "Vouchers and referral rewards missing",
+  "parent": "Rewards & Cashback",
+  "description": "Users report vanished or expired vouchers, unpaid referral rewards, redemption errors, and promised rewards not received.",
+  "mentions": 173,
+  "sentiment": {
+   "negative": 167,
+   "neutral": 5,
+   "positive": 1
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 7
+   },
+   {
+    "date": "2026-06-07",
+    "count": 14
+   },
+   {
+    "date": "2026-06-14",
+    "count": 4
+   },
+   {
+    "date": "2026-06-21",
+    "count": 6
+   },
+   {
+    "date": "2026-06-28",
+    "count": 6
+   },
+   {
+    "date": "2026-07-05",
+    "count": 12
+   },
+   {
+    "date": "2026-07-12",
+    "count": 10
+   },
+   {
+    "date": "2026-07-19",
+    "count": 14
+   },
+   {
+    "date": "2026-07-26",
+    "count": 3
+   },
+   {
+    "date": "2026-08-02",
+    "count": 6
+   },
+   {
+    "date": "2026-08-09",
+    "count": 11
+   },
+   {
+    "date": "2026-08-16",
+    "count": 6
+   },
+   {
+    "date": "2026-08-23",
+    "count": 7
+   },
+   {
+    "date": "2026-08-30",
+    "count": 6
+   },
+   {
+    "date": "2026-09-06",
+    "count": 8
+   },
+   {
+    "date": "2026-09-13",
+    "count": 6
+   },
+   {
+    "date": "2026-09-20",
+    "count": 3
+   },
+   {
+    "date": "2026-09-27",
+    "count": 4
+   },
+   {
+    "date": "2026-10-04",
+    "count": 8
+   },
+   {
+    "date": "2026-10-11",
+    "count": 5
+   },
+   {
+    "date": "2026-10-18",
+    "count": 7
+   },
+   {
+    "date": "2026-10-25",
+    "count": 5
+   },
+   {
+    "date": "2026-11-01",
+    "count": 6
+   },
+   {
+    "date": "2026-11-08",
+    "count": 5
+   },
+   {
+    "date": "2026-11-15",
+    "count": 0
+   },
+   {
+    "date": "2026-11-22",
+    "count": 4
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "Almost no rewards even after huge payments.",
+    "date": "2026-11-22",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "There are no genuine rewards for paying bills in a lump sum.",
+    "date": "2026-11-21",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I have more than 27 Lakh points. But I can't use them anywhere as there are no good rewards",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "eligible for 0 rating, but there no option",
+    "date": "2026-11-17",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "reward is not recieved in Cash",
+    "date": "2026-11-08",
+    "rating": 3.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "but no cash reward",
+    "date": "2026-11-06",
+    "rating": 5.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "you will not able to redeem their single reward points",
+    "date": "2026-11-05",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "received below 👇 message but in app there was no such voucher",
+    "date": "2026-11-04",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "after entering the card details add, my card is not showing in the app.",
+    "date": "2026-11-04",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "This app does not pay any money for referrals; it is merely a false promise.",
+    "date": "2026-11-01",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "shows error while trying to reedem reward vouchers. unable to load voucher details please check you r connection and try again.",
+    "date": "2026-10-31",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "those reward pint doesn't add up it shows that it rose up but then resets to before the payment reward points",
+    "date": "2026-10-31",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "same issue from my another family member he payed 3 lakh and still his points rose and the reset",
+    "date": "2026-10-31",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "If you claim rewards on every payment then why it is not coming straight way.",
+    "date": "2026-10-28",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "no rewards are coming",
+    "date": "2026-10-26",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "17": {
+  "id": 17,
+  "name": "Worthless CRED coins",
+  "parent": "Rewards & Cashback",
+  "description": "Users say CRED coins have no practical value, unclear redemption, and unexplained deductions.",
+  "mentions": 159,
+  "sentiment": {
+   "negative": 149,
+   "neutral": 7,
+   "positive": 3
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 5
+   },
+   {
+    "date": "2026-06-07",
+    "count": 10
+   },
+   {
+    "date": "2026-06-14",
+    "count": 5
+   },
+   {
+    "date": "2026-06-21",
+    "count": 1
+   },
+   {
+    "date": "2026-06-28",
+    "count": 9
+   },
+   {
+    "date": "2026-07-05",
+    "count": 12
+   },
+   {
+    "date": "2026-07-12",
+    "count": 5
+   },
+   {
+    "date": "2026-07-19",
+    "count": 2
+   },
+   {
+    "date": "2026-07-26",
+    "count": 3
+   },
+   {
+    "date": "2026-08-02",
+    "count": 3
+   },
+   {
+    "date": "2026-08-09",
+    "count": 5
+   },
+   {
+    "date": "2026-08-16",
+    "count": 3
+   },
+   {
+    "date": "2026-08-23",
+    "count": 3
+   },
+   {
+    "date": "2026-08-30",
+    "count": 5
+   },
+   {
+    "date": "2026-09-06",
+    "count": 1
+   },
+   {
+    "date": "2026-09-13",
+    "count": 2
+   },
+   {
+    "date": "2026-09-20",
+    "count": 5
+   },
+   {
+    "date": "2026-09-27",
+    "count": 3
+   },
+   {
+    "date": "2026-10-04",
+    "count": 29
+   },
+   {
+    "date": "2026-10-11",
+    "count": 13
+   },
+   {
+    "date": "2026-10-18",
+    "count": 11
+   },
+   {
+    "date": "2026-10-25",
+    "count": 5
+   },
+   {
+    "date": "2026-11-01",
+    "count": 6
+   },
+   {
+    "date": "2026-11-08",
+    "count": 3
+   },
+   {
+    "date": "2026-11-15",
+    "count": 5
+   },
+   {
+    "date": "2026-11-22",
+    "count": 5
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "Jackpots are just enticers. They are never won.",
+    "date": "2026-11-22",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "No more rewarding now. zero use practically for cred coins neither voucher nor cashback.",
+    "date": "2026-11-20",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Cred points are also worth very less.",
+    "date": "2026-11-19",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "yet I haven't won a single genuine reward",
+    "date": "2026-11-17",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "The jackpot section is completely misleading—every time you spend 10,000 coins, you either get 5,000 more useless coins back or regular promotional advertisements disguised as \"prizes\"",
+    "date": "2026-11-17",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Gold coins from spins are practically useless",
+    "date": "2026-11-15",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "coins are no value just winning a new credit card",
+    "date": "2026-11-13",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I have 20Lakh + cred coins which all are useless",
+    "date": "2026-11-12",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I have lost my cred gold and coins because my account is started as new account",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Useless super coin 🪙.",
+    "date": "2026-11-10",
+    "rating": 4.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "this app doesn't let you redeem anything good",
+    "date": "2026-11-06",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Accumulated 1.7M CRED coins are practically useless.",
+    "date": "2026-11-06",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I am still not getting any proper use of this coins. please take back my all coins free of cost.",
+    "date": "2026-11-03",
+    "rating": 5.0,
+    "type": "request",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "there is no use of cred coins and waste of it",
+    "date": "2026-10-30",
+    "rating": 5.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "coins on merchant payment, This app will not save a penny",
+    "date": "2026-10-30",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ },
+ "6": {
+  "id": 6,
+  "name": "UPI payment reliability",
+  "parent": "Payments & Transactions",
+  "description": "Users praise UPI convenience but report failed QR scans, debited-but-not-credited transfers, registration blocks, and missing mandate support.",
+  "mentions": 145,
+  "sentiment": {
+   "negative": 104,
+   "neutral": 14,
+   "positive": 27
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 10
+   },
+   {
+    "date": "2026-06-07",
+    "count": 8
+   },
+   {
+    "date": "2026-06-14",
+    "count": 5
+   },
+   {
+    "date": "2026-06-21",
+    "count": 3
+   },
+   {
+    "date": "2026-06-28",
+    "count": 8
+   },
+   {
+    "date": "2026-07-05",
+    "count": 6
+   },
+   {
+    "date": "2026-07-12",
+    "count": 3
+   },
+   {
+    "date": "2026-07-19",
+    "count": 5
+   },
+   {
+    "date": "2026-07-26",
+    "count": 6
+   },
+   {
+    "date": "2026-08-02",
+    "count": 7
+   },
+   {
+    "date": "2026-08-09",
+    "count": 6
+   },
+   {
+    "date": "2026-08-16",
+    "count": 7
+   },
+   {
+    "date": "2026-08-23",
+    "count": 7
+   },
+   {
+    "date": "2026-08-30",
+    "count": 6
+   },
+   {
+    "date": "2026-09-06",
+    "count": 5
+   },
+   {
+    "date": "2026-09-13",
+    "count": 4
+   },
+   {
+    "date": "2026-09-20",
+    "count": 4
+   },
+   {
+    "date": "2026-09-27",
+    "count": 7
+   },
+   {
+    "date": "2026-10-04",
+    "count": 4
+   },
+   {
+    "date": "2026-10-11",
+    "count": 3
+   },
+   {
+    "date": "2026-10-18",
+    "count": 3
+   },
+   {
+    "date": "2026-10-25",
+    "count": 1
+   },
+   {
+    "date": "2026-11-01",
+    "count": 6
+   },
+   {
+    "date": "2026-11-08",
+    "count": 12
+   },
+   {
+    "date": "2026-11-15",
+    "count": 5
+   },
+   {
+    "date": "2026-11-22",
+    "count": 4
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "installed it for UPI but it won't let me use it",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "extremely unreliable in emergency",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "you won't know if tou are eligible",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I want to register on CRED exclusively for UPI payments using my savings bank account.",
+    "date": "2026-11-16",
+    "rating": 1.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "cred UPI app is good",
+    "date": "2026-11-12",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Misleading popups in the app redirecting you to activate Cred UPI",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "\"Security upgrade pending on your UPI\"",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "there is no option to create custom upi id",
+    "date": "2026-11-10",
+    "rating": 1.0,
+    "type": "request",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Best' for UPI users.",
+    "date": "2026-11-09",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "can be improved so that Note option for all UPI spents(other than through credit card) too.",
+    "date": "2026-11-08",
+    "rating": 4.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "this upi aap is very secure aap",
+    "date": "2026-11-06",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "best upi and reward services",
+    "date": "2026-11-06",
+    "rating": 5.0,
+    "type": "praise",
+    "sentiment": "positive"
+   },
+   {
+    "quote": "Support blamed bank UPI issues, but the exact same UPI worked instantly on Google Pay.",
+    "date": "2026-11-05",
+    "rating": 5.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "in the last he asked for credit card details but i don't have any credit card I do not use actually so how can I get it?",
+    "date": "2026-11-05",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "I wanted to use only for upi and mobile recharge bills",
+    "date": "2026-11-05",
+    "rating": 1.0,
+    "type": "request",
+    "sentiment": "neutral"
+   }
+  ]
+ },
+ "13": {
+  "id": 13,
+  "name": "Forced biometric authentication for UPI",
+  "parent": "App Experience & Privacy",
+  "description": "Users object to mandatory or repeatedly prompted fingerprint authentication for payments and want a PIN option.",
+  "mentions": 132,
+  "sentiment": {
+   "negative": 113,
+   "neutral": 15,
+   "positive": 4
+  },
+  "trend": [
+   {
+    "date": "2026-05-31",
+    "count": 7
+   },
+   {
+    "date": "2026-06-07",
+    "count": 13
+   },
+   {
+    "date": "2026-06-14",
+    "count": 14
+   },
+   {
+    "date": "2026-06-21",
+    "count": 4
+   },
+   {
+    "date": "2026-06-28",
+    "count": 13
+   },
+   {
+    "date": "2026-07-05",
+    "count": 12
+   },
+   {
+    "date": "2026-07-12",
+    "count": 11
+   },
+   {
+    "date": "2026-07-19",
+    "count": 1
+   },
+   {
+    "date": "2026-07-26",
+    "count": 5
+   },
+   {
+    "date": "2026-08-02",
+    "count": 1
+   },
+   {
+    "date": "2026-08-09",
+    "count": 4
+   },
+   {
+    "date": "2026-08-16",
+    "count": 1
+   },
+   {
+    "date": "2026-08-23",
+    "count": 3
+   },
+   {
+    "date": "2026-08-30",
+    "count": 4
+   },
+   {
+    "date": "2026-09-06",
+    "count": 2
+   },
+   {
+    "date": "2026-09-13",
+    "count": 4
+   },
+   {
+    "date": "2026-09-20",
+    "count": 3
+   },
+   {
+    "date": "2026-09-27",
+    "count": 6
+   },
+   {
+    "date": "2026-10-04",
+    "count": 2
+   },
+   {
+    "date": "2026-10-11",
+    "count": 3
+   },
+   {
+    "date": "2026-10-18",
+    "count": 1
+   },
+   {
+    "date": "2026-10-25",
+    "count": 0
+   },
+   {
+    "date": "2026-11-01",
+    "count": 2
+   },
+   {
+    "date": "2026-11-08",
+    "count": 3
+   },
+   {
+    "date": "2026-11-15",
+    "count": 6
+   },
+   {
+    "date": "2026-11-22",
+    "count": 7
+   }
+  ],
+  "quotes": [
+   {
+    "quote": "app just keep on prompting to setup biometric for upi. no matter how much you deny.",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "stop showing sae thing thousands of time.",
+    "date": "2026-11-20",
+    "rating": 1.0,
+    "type": "request",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Stop forcing use of fingerprints for UPI.",
+    "date": "2026-11-18",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Whether I should use pin or fingerprints should be my decision not yours.",
+    "date": "2026-11-18",
+    "rating": 2.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "Why this desperation for enabling biometric for UPI payment? Zabardasti hai kya?",
+    "date": "2026-11-18",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "its Asking for DIGI LOCKER verification and I don't have a digi locker account",
+    "date": "2026-11-17",
+    "rating": 3.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "why you not given option to enter Aadhar card number and OTP for verification without digi locker??",
+    "date": "2026-11-17",
+    "rating": 3.0,
+    "type": "request",
+    "sentiment": "neutral"
+   },
+   {
+    "quote": "especially by forcing biometric auth for payments",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "By forcing me to use biometrics instead of upi pin on every transaction it is really annoying",
+    "date": "2026-11-14",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "baar baar popup aata hai fingerprint payment ka",
+    "date": "2026-11-13",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "koi zabardasti hai kya fingerprint activate karne k liye",
+    "date": "2026-11-13",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "frequent pop ups, too much prompts for using features like fingerprint payment, loans etc.",
+    "date": "2026-11-12",
+    "rating": 2.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "Always insisting for fingerprint transaction..",
+    "date": "2026-11-11",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "forcing me to use biometric to check the balance",
+    "date": "2026-11-06",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   },
+   {
+    "quote": "The app keeps forcing you to setup the fingerprint on every transaction and randomly also.",
+    "date": "2026-11-04",
+    "rating": 1.0,
+    "type": "complaint",
+    "sentiment": "negative"
+   }
+  ]
+ }
+}
