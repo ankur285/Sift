@@ -53,7 +53,7 @@ Cloud-session notes:
 
 ## Done
 
-- Full pipeline built and run on 2,979 CRED reviews → 6,056 feedback units, 20 themes (committed in `data/processed/`)
+- Full pipeline built and run on 2,979 CRED reviews → 6,044 feedback units (12 non-verbatim quotes removed), 20 themes (committed in `data/processed/`)
 - Dashboard: KPIs, themes table, trend, drill-down to quotes, filters
 - Ask: cited answers; "no citation, no answer" enforced in code
 - Ask capped per browser session (`SIFT_ASK_SESSION_LIMIT`, default 5); reruns reuse the stored answer instead of re-calling Claude
@@ -66,15 +66,13 @@ Nothing half-done. The working tree was clean at handoff.
 
 ## Next tasks (priority order)
 
-1. **Clean the committed data (owner, on the laptop).** The verbatim-quote check is built: `enrich` drops units whose quote isn't in the source review, cached units included. Run `python -m sift.pipeline enrich` and then `python -m sift.pipeline themes` on the laptop (it has `data/raw/` and the cache), then commit `data/processed/`. Enrich makes no new calls for cached reviews. `themes` re-runs embeddings and one theme-naming call.
-2. **CSV upload source.** Let a visitor upload a CSV of feedback and run a small capped pipeline on it, so interviewers can try their own data. Watch cost: cap rows and reuse the rate limit.
-3. **New-theme detection (v2).** Flag units far from any centroid and propose new themes for approval. See the K-means vs HDBSCAN note in DECISIONS.md.
+1. **CSV upload source.** Let a visitor upload a CSV of feedback and run a small capped pipeline on it, so interviewers can try their own data. Watch cost: cap rows and reuse the rate limit.
+2. **New-theme detection (v2).** Flag units far from any centroid and propose new themes for approval. See the K-means vs HDBSCAN and re-clustering notes in DECISIONS.md: don't re-cluster from scratch, it reshuffles every theme.
 
 Owner action (not code): set a monthly spend limit on the Anthropic key (console → Settings → Limits). DECISIONS.md already names this as the mitigation for public Ask.
 
 ## Known issues
 
-- 18 of 6,056 committed quotes (0.3%) are not verbatim. The check that drops them exists, but `data/processed/` hasn't been regenerated yet (task 1).
 - Ask's per-session cap resets on a new tab or refresh, and there's no auth. The spend limit on the key is the real backstop.
 - Date-range KPI text truncates on narrow screens ("25 May – 22 N…"). Cosmetic.
 - K-means forces every unit into a theme, so there is no "other/noise" bucket.
