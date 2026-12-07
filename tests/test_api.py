@@ -120,3 +120,20 @@ def test_client_quota_has_per_client_and_total_caps():
     assert not q.try_take("c", today)  # total cap
     assert q.remaining("c", today) == 0
     assert q.try_take("a", date(2026, 12, 8))  # resets the next day
+
+
+def test_health(client):
+    assert client.get("/api/health").json() == {"ok": True}
+
+
+def test_static_export_matches_the_api(tmp_path, monkeypatch, client):
+    import json
+
+    import scripts.export_static as export
+
+    monkeypatch.setattr(export, "OUT_DIR", tmp_path)
+    export.main()
+    assert json.loads((tmp_path / "apps.json").read_text(encoding="utf-8")) == client.get("/api/apps").json()
+    overview = json.loads((tmp_path / "cred" / "overview.json").read_text(encoding="utf-8"))
+    first = overview["themes"][0]["id"]
+    assert (tmp_path / "cred" / "themes" / f"{first}.json").exists()

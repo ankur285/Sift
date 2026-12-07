@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
-import { api, postJson } from "../api";
+import { api, apiUrl, postJson } from "../api";
 import type { AppCard, AskResult, Citation } from "../types";
 import { longDate } from "../format";
 import { Card, SectionTitle } from "./Layout";
@@ -36,7 +36,7 @@ export function AskView({ apps, slug, onSelect }: {
   const [focused, setFocused] = useState<number | null>(null);
 
   useEffect(() => {
-    api<{ left: number | null; limit: number }>("/api/ask/limit").then(setLeft, () => setLeft(null));
+    api<{ left: number | null; limit: number }>(apiUrl("/api/ask/limit")).then(setLeft, () => setLeft(null));
   }, []);
   // A new app means a new conversation.
   useEffect(() => {
@@ -50,7 +50,7 @@ export function AskView({ apps, slug, onSelect }: {
     setBusy(true);
     setError(null);
     try {
-      const r = await postJson<AskResult>(`/api/apps/${slug}/ask`, { question: q.trim() });
+      const r = await postJson<AskResult>(apiUrl(`/api/apps/${slug}/ask`), { question: q.trim() });
       setResult(r);
       setFocused(null);
       setLeft((l) => (l ? { ...l, left: r.left } : l));
@@ -104,7 +104,7 @@ export function AskView({ apps, slug, onSelect }: {
         )}
       </div>
 
-      {busy && <Card className="mt-6 p-5 text-sm text-ink-2">Searching {app?.name} reviews and writing a cited answer… (about 10–20 seconds)</Card>}
+      {busy && <Card className="mt-6 p-5 text-sm text-ink-2">Searching {app?.name} reviews and writing a cited answer… This takes 10–20 seconds, or up to a minute more if the server was asleep.</Card>}
       {error && !busy && <Card className="mt-6 p-5 text-sm text-neg">{error}</Card>}
       {result && !busy && (
         <div className="mt-6 grid gap-4">

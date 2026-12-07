@@ -17,8 +17,8 @@ WORKDIR /app
 ENV PYTHONUNBUFFERED=1 \
     FASTEMBED_CACHE_PATH=/app/models
 
-COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements-api.txt ./
+RUN pip install --no-cache-dir -r requirements-api.txt
 # Download the embedding model at build time so the first Ask doesn't wait for it.
 RUN python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5')"
 

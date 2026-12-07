@@ -1,5 +1,16 @@
-// Thin fetch wrappers for api/main.py. In dev, Vite proxies /api to localhost:8000.
+// Data access. Dashboards are static JSON shipped with the site (scripts/export_static.py);
+// Ask and uploads call the API server (api/main.py). In dev, Vite proxies /api to localhost:8000.
 import { useEffect, useState } from "react";
+
+/** API server origin, set at build time when the API lives on another domain (VITE_API_URL).
+ *  Accepts a bare hostname (what Render provides) or a full URL. Empty = same origin. */
+const rawApi = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+const API_ORIGIN = rawApi && !/^https?:\/\//.test(rawApi) ? `https://${rawApi}` : rawApi;
+export const apiUrl = (path: string) => API_ORIGIN + path;
+
+/** A file from web/public/, respecting the site's base path. */
+export const assetUrl = (path: string) => import.meta.env.BASE_URL + path;
+export const dataUrl = (path: string) => assetUrl(`data/${path}`);
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {

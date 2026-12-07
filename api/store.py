@@ -2,6 +2,7 @@
 
 import threading
 from dataclasses import dataclass
+from functools import cached_property
 
 import numpy as np
 import pandas as pd
@@ -16,10 +17,15 @@ class AppData:
     units: pd.DataFrame
     themes: pd.DataFrame
     embeddings: np.ndarray
-    overview: dict  # precomputed: it's the same for every request
 
+    @cached_property
+    def overview(self) -> dict:
+        """Built on first use: in production the dashboards are static files, so the API rarely needs it."""
+        return overview(self.units, self.themes)
+
+    @cached_property
     def records(self) -> list[dict]:
-        """Units as plain dicts, the shape the Ask retriever expects."""
+        """Units as plain dicts, the shape the Ask retriever expects. Cached: Ask uses them on every question."""
         return self.units.assign(date=self.units["date"].dt.date.astype(str)).to_dict("records")
 
 
@@ -30,8 +36,7 @@ def frame_units(units: list[dict]) -> pd.DataFrame:
 
 
 def build(units: list[dict], themes: list[dict], embeddings: np.ndarray) -> AppData:
-    units_df, themes_df = frame_units(units), pd.DataFrame(themes)
-    return AppData(units_df, themes_df, embeddings, overview(units_df, themes_df))
+    return AppData(frame_units(units), pd.DataFrame(themes), embeddings)
 
 
 class Store:

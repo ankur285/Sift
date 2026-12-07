@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useApi } from "../api";
+import { dataUrl, useApi } from "../api";
 import type { AppOverview, Overview, ThemeDetail, UploadResult } from "../types";
 import { CategoryMix, KpiRow } from "./Hero";
 import { Signals } from "./Signals";
@@ -36,11 +36,11 @@ function Dashboard({ data, detail, detailError, selected, onSelect, subtitle, an
 
 /** An example app's dashboard: overview and theme details come from the API. */
 export function ExampleDashboard({ slug }: { slug: string }) {
-  const { data, error } = useApi<AppOverview>(`/api/apps/${slug}/overview`);
+  const { data, error } = useApi<AppOverview>(dataUrl(`${slug}/overview.json`));
   // Selection is remembered per app; until the visitor picks one, show the top theme.
   const [picked, setPicked] = useState<Record<string, number>>({});
   const selected = picked[slug] ?? (data?.slug === slug ? data.themes[0]?.id : undefined);
-  const theme = useApi<ThemeDetail>(selected === undefined ? null : `/api/apps/${slug}/themes/${selected}`);
+  const theme = useApi<ThemeDetail>(selected === undefined ? null : dataUrl(`${slug}/themes/${selected}.json`));
 
   if (error) return <Notice text={error} />;
   if (!data || data.slug !== slug) return <Notice text="Loading…" />;

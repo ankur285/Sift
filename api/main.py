@@ -10,6 +10,7 @@ from datetime import date
 
 import anthropic
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -30,6 +31,14 @@ logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("sift.api")
 
 app = FastAPI(title="Sift API")
+if config.CORS_ORIGINS or config.CORS_ORIGIN_REGEX:  # the static front end lives on another domain in production
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=config.CORS_ORIGINS,
+        allow_origin_regex=config.CORS_ORIGIN_REGEX,
+        allow_methods=["GET", "POST"],
+        allow_headers=["*"],
+    )
 store = Store()
 jobs = JobStore(keep=config.UPLOAD_JOBS_KEPT)
 ask_quota = ClientQuota(per_client=config.ASK_SESSION_LIMIT, total=config.ASK_DAILY_LIMIT)
@@ -57,6 +66,12 @@ def app_or_404(slug: str) -> AppSpec:
 def require_api_key() -> None:
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise HTTPException(503, "This server has no ANTHROPIC_API_KEY, so Ask and uploads are off.")
+
+
+@app.get("/api/health")
+def health() -> dict:
+    """Cheap ping. The front end calls it on page load so a sleeping free-tier server starts waking early."""
+    return {"ok": True}
 
 
 # ---- Example apps -------------------------------------------------------------------------------
@@ -112,7 +127,7 @@ def ask(slug: str, body: AskRequest, request: Request) -> dict:
         raise HTTPException(429, "You've used today's questions. Thanks for trying Sift! The dashboards are still open.")
     data = store.get(spec)
     question = body.question.strip()
-    excerpts = retrieve(embed_query(question, config.EMBED_MODEL), data.embeddings, data.records(), config.ASK_TOP_K)
+    excerpts = retrieve(embed_query(question, config.EMBED_MODEL), data.embeddings, data.records, config.ASK_TOP_K)
     try:
         result = answer_question(get_client(), question, excerpts, model=config.ASK_MODEL)
     except (LLMError, anthropic.APIError) as e:

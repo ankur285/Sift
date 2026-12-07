@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useApi } from "./api";
+import { useEffect, useState } from "react";
+import { apiUrl, dataUrl, useApi } from "./api";
 import type { AppCard } from "./types";
 import { AskView } from "./components/AskView";
 import { ExampleDashboard, Notice } from "./components/Dashboard";
@@ -9,7 +9,11 @@ import { UploadView } from "./components/UploadView";
 
 /** One page: what Sift does, worked examples on real apps, Ask, then try it on your own data. */
 export default function App() {
-  const apps = useApi<AppCard[]>("/api/apps");
+  const apps = useApi<AppCard[]>(dataUrl("apps.json"));
+  // Wake the API now: on a free host it sleeps when idle, and takes about a minute to start.
+  useEffect(() => {
+    fetch(apiUrl("/api/health")).catch(() => {});
+  }, []);
   const [picked, setPicked] = useState<string | undefined>();
   const slug = picked ?? apps.data?.[0]?.slug;
 

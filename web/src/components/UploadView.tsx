@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { api } from "../api";
+import { api, apiUrl, assetUrl } from "../api";
 import type { UploadJob, UploadResult } from "../types";
 import { UploadDashboard } from "./Dashboard";
 import { Card, SectionTitle } from "./Layout";
@@ -22,7 +22,7 @@ export function UploadView() {
   const maxRows = limit?.max_rows ?? 200;
 
   useEffect(() => {
-    api<{ left: number | null; max_rows: number }>("/api/upload/limit").then(setLimit, () => setLimit(null));
+    api<{ left: number | null; max_rows: number }>(apiUrl("/api/upload/limit")).then(setLimit, () => setLimit(null));
   }, []);
 
   const start = async () => {
@@ -31,7 +31,7 @@ export function UploadView() {
     form.append("file", file);
     setPhase({ kind: "running", step: "Checking your file", fraction: 0, notes: [] });
     try {
-      const job = await api<{ id: string; notes: string[] }>("/api/upload", { method: "POST", body: form });
+      const job = await api<{ id: string; notes: string[] }>(apiUrl("/api/upload"), { method: "POST", body: form });
       setLimit((l) => (l && l.left !== null ? { ...l, left: Math.max(0, l.left - 1) } : l));
       await poll(job.id, job.notes);
     } catch (e) {
@@ -41,7 +41,7 @@ export function UploadView() {
 
   const poll = async (id: string, notes: string[]) => {
     for (;;) {
-      const job = await api<UploadJob>(`/api/upload/${id}`);
+      const job = await api<UploadJob>(apiUrl(`/api/upload/${id}`));
       if (job.status === "done" && job.result) return setPhase({ kind: "done", result: job.result, notes });
       if (job.status === "error") return setPhase({ kind: "error", message: job.error ?? "The upload failed." });
       setPhase({ kind: "running", step: job.step, fraction: job.fraction, notes });
@@ -89,7 +89,7 @@ export function UploadView() {
       </Card>
 
       <div className="mt-3 flex items-center justify-between gap-4">
-        <a href="/sample_feedback.csv" download className="text-sm text-accent hover:underline">No CSV handy? Download a sample</a>
+        <a href={assetUrl("sample_feedback.csv")} download className="text-sm text-accent hover:underline">No CSV handy? Download a sample</a>
         <button disabled={!file || running || used} onClick={start}
           className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white enabled:hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-40">
           {running ? "Working…" : "Find themes"}

@@ -79,4 +79,8 @@ UPLOAD_PRODUCT_AREAS = [
 ASK_DAILY_LIMIT = int(os.getenv("SIFT_ASK_DAILY_LIMIT", "60"))  # across all visitors; 0 = no cap
 UPLOAD_CLIENT_DAILY_LIMIT = int(os.getenv("SIFT_UPLOAD_CLIENT_DAILY_LIMIT", "1"))
 UPLOAD_JOBS_KEPT = int(os.getenv("SIFT_UPLOAD_JOBS_KEPT", "20"))  # finished uploads held in memory
-WEB_DIST_DIR = ROOT_DIR / "web" / "dist"  # built front end, served by the API in production
+WEB_DIST_DIR = ROOT_DIR / "web" / "dist"  # built front end, served by the API when present (local/Docker)
+# Front-end origins allowed to call the API from another domain, comma-separated, e.g. https://sift-web.onrender.com
+CORS_ORIGINS = [o.strip() for o in os.getenv("SIFT_CORS_ORIGINS", "").split(",") if o.strip()]
+# Or a pattern, for hosts that add a random suffix to the site's name (see render.yaml).
+CORS_ORIGIN_REGEX = os.getenv("SIFT_CORS_ORIGIN_REGEX") or None
