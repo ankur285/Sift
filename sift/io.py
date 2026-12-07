@@ -33,3 +33,13 @@ def read_jsonl(path: Path) -> list[dict]:
         return []
     with path.open(encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
+
+
+def data_version(paths: list[Path]) -> tuple:
+    """A fingerprint of the files (modified time + size) that changes whenever any of them changes.
+
+    The dashboard passes this to its cached loader, so a deploy that only changes data files
+    still shows the new data instead of the copy cached before the deploy.
+    A missing file gives None, so the loader still runs and raises its usual helpful error.
+    """
+    return tuple((p.stat().st_mtime_ns, p.stat().st_size) if p.exists() else None for p in paths)

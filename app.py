@@ -13,14 +13,18 @@ import streamlit as st
 from sift import config
 from sift.ask import answer_question, needs_new_answer, questions_left, retrieve
 from sift.embed import embed_query
-from sift.io import read_json
+from sift.io import data_version, read_json
 from sift.llm import LLMError, get_client
 
 st.set_page_config(page_title="Sift", page_icon="🔎", layout="wide")
 
 
-@st.cache_data
-def load_data() -> tuple[pd.DataFrame, pd.DataFrame, np.ndarray]:
+DATA_PATHS = [config.UNITS_PATH, config.THEMES_PATH, config.EMBEDDINGS_PATH]
+
+
+@st.cache_data(max_entries=1)
+def load_data(version: tuple) -> tuple[pd.DataFrame, pd.DataFrame, np.ndarray]:
+    """Load processed data. `version` is only a cache key: new files mean a new key, so a fresh load."""
     units = pd.DataFrame(read_json(config.UNITS_PATH))
     themes = pd.DataFrame(read_json(config.THEMES_PATH))
     embeddings = np.load(config.EMBEDDINGS_PATH)
@@ -147,7 +151,7 @@ def render_answer(result: dict) -> None:
 
 def main() -> None:
     try:
-        units, themes, embeddings = load_data()
+        units, themes, embeddings = load_data(data_version(DATA_PATHS))
     except FileNotFoundError as e:
         st.error(f"No processed data yet. Run the pipeline first.\n\n{e}")
         return

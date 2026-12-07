@@ -9,6 +9,7 @@ from pydantic import ValidationError
 from sift.ask import NO_ANSWER, needs_new_answer, questions_left, resolve_citations, retrieve
 from sift.enrich import build_schema, drop_unverified_quotes, is_verbatim, to_units
 from sift.fetch import normalize_review
+from sift.io import data_version
 from sift.llm import LLMError
 from sift.themes import build_cluster_prompt, cluster_units, validate_themes
 
@@ -191,3 +192,21 @@ def test_same_question_on_rerun_does_not_call_claude_again():
 def test_no_call_when_quota_used_up_or_question_empty():
     assert not needs_new_answer("Another question", last_question="Why do payments fail?", left=0)
     assert not needs_new_answer("", last_question=None, left=3)
+
+
+def test_data_version_changes_when_a_file_changes(tmp_path):
+    f = tmp_path / "units.json"
+    f.write_text("[1]")
+    before = data_version([f])
+    f.write_text("[1, 2]")  # size changes even if the clock is coarse
+    assert data_version([f]) != before
+
+
+def test_data_version_is_stable_when_nothing_changes(tmp_path):
+    f = tmp_path / "units.json"
+    f.write_text("[1]")
+    assert data_version([f]) == data_version([f])
+
+
+def test_data_version_handles_missing_file(tmp_path):
+    assert data_version([tmp_path / "missing.json"]) == (None,)
