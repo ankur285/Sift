@@ -10,7 +10,7 @@ Sift turns public Google Play reviews into ranked, cited product themes. Example
 
 - Repo: https://github.com/ankur285/Sift (public)
 - Live app: https://siftt-ai.streamlit.app/ (Streamlit Community Cloud, deploys from `main`, CRED only)
-- New web app (branch `feat/web-redesign`): https://sift-web-1cqw.onrender.com/ (static site) + https://sift-api-a9r1.onrender.com (API, Ask and uploads only). Both free on Render, created from `render.yaml` via the public repo URL, so there's **no auto-deploy**: after pushing, use Manual Deploy on each changed service (or Manual sync on the Blueprint).
+- New web app (on `main`, the README's main link): https://sift-web-1cqw.onrender.com/ (static site) + https://sift-api-a9r1.onrender.com (API, Ask and uploads only). Both free on Render, created from `render.yaml` via the public repo URL, so there's **no auto-deploy**: after pushing, use Manual Deploy on each changed service (or Manual sync on the Blueprint).
 
 ## Stack
 
@@ -67,9 +67,9 @@ Cloud-session notes:
 
 ## In progress
 
-Web redesign on branch `feat/web-redesign` (not merged, not pushed):
+Web redesign: merged to `main` and pushed on 2026-12-07; Render builds from `main`.
 - Done: React front end (design approved), FastAPI backend, 5 example apps, deployed on Render and verified live (dashboards, a real Ask, a real upload within the 512 MB free memory).
-- Next: owner review of the live site, new screenshots, merge to `main`, switch the README link from Streamlit.
+- Next: replace the README screenshots (still Streamlit) with shots of the new site.
 - After changing data: `python -m scripts.export_static` to refresh `web/public/data/`.
 
 ## Next tasks (priority order)
