@@ -1,5 +1,6 @@
 # Render Blueprint: the static front end and the API as two free services.
 # Dashboards are static files; only Ask and uploads hit the API, which sleeps after 15 idle minutes.
+# Both services auto-deploy on push to main; buildFilter limits each rebuild to its own files.
 services:
   - type: web
     name: sift-api

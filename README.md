@@ -55,7 +55,7 @@ pytest
 
 Pipeline steps can also run one at a time: `fetch`, `enrich`, `themes`. Enrichment is cached per review, so an interrupted run resumes without paying twice.
 
-**Deploy (Render, free):** `render.yaml` defines two services: a static site (`web/`, with every dashboard baked in as JSON by `python -m scripts.export_static`) and a small API (`api/`) used only by Ask and uploads. The API's `ANTHROPIC_API_KEY` is set in the Render dashboard. The free API sleeps after 15 idle minutes; the page pings it on load so it's usually awake by the time someone asks a question.
+**Deploy (Render, free):** `render.yaml` defines two services: a static site (`web/`, with every dashboard baked in as JSON by `python -m scripts.export_static`) and a small API (`api/`) used only by Ask and uploads. The API's `ANTHROPIC_API_KEY` is set in the Render dashboard. Pushes to `main` deploy automatically. The free API sleeps after 15 idle minutes; the page pings it on load so it's usually awake by the time someone asks a question.
 
 **Docker** (optional, one container with both): `docker build -t sift .` then `docker run -p 7860:7860 -e ANTHROPIC_API_KEY=... sift`.
 

@@ -2,7 +2,7 @@
 
 Read this first if you are a fresh session with no chat history. Also read `README.md` (user-facing overview) and `DECISIONS.md` (why things are the way they are).
 
-_Last updated: 2026-12-07._
+_Last updated: 2026-12-08._
 
 ## What it is
 
@@ -10,7 +10,7 @@ Sift turns public Google Play reviews into ranked, cited product themes. Example
 
 - Repo: https://github.com/ankur285/Sift (public)
 - Live app: https://siftt-ai.streamlit.app/ (Streamlit Community Cloud, deploys from `main`, CRED only)
-- New web app (on `main`, the README's main link): https://sift-web-1cqw.onrender.com/ (static site) + https://sift-api-a9r1.onrender.com (API, Ask and uploads only). Both free on Render, created from `render.yaml` via the public repo URL, so there's **no auto-deploy**: after pushing, use Manual Deploy on each changed service (or Manual sync on the Blueprint).
+- New web app (on `main`, the README's main link): https://sift-web-1cqw.onrender.com/ (static site) + https://sift-api-a9r1.onrender.com (API, Ask and uploads only). Both free on Render, defined in `render.yaml`. GitHub is connected (2026-12-08), so a push to `main` auto-deploys; the build filters mean only the service whose files changed rebuilds.
 
 ## Stack
 
